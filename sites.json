@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-11",
+  "slug": "arham-events",
+  "name": "Arham Events",
+  "area": "Commerce Six Roads, Navrangpura, Ahmedabad",
+  "category": "Event planners",
+  "url": "https://websiteinahmedabad.in/p/arham-events/"
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "dr-vyas-diabetes-care",
+  "name": "Dr Vyas' Diabetes & Medical Care",
+  "area": "Nava Vadaj, Ahmedabad",
+  "category": "Diabetologists",
+  "url": "https://websiteinahmedabad.in/p/dr-vyas-diabetes-care/"
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "gunjan-eye-hospital",
+  "name": "Gunjan Eye Hospital",
+  "area": "Sola Road, Ahmedabad",
+  "category": "Eye clinics",
+  "url": "https://websiteinahmedabad.in/p/gunjan-eye-hospital/"
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "nimit-salon-makeup-studio",
+  "name": "Nimit Salon & Makeup Studio",
+  "area": "New CG Road, Chandkheda, Ahmedabad",
+  "category": "Makeup artists",
+  "url": "https://websiteinahmedabad.in/p/nimit-salon-makeup-studio/"
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "zeel-cooking-classes",
+  "name": "Zeel Hobby & Cooking Classes",
+  "area": "New Ranip, Ahmedabad",
+  "category": "Cooking classes",
+  "url": "https://websiteinahmedabad.in/p/zeel-cooking-classes/"
+ },
+ {
   "date": "2026-12-10",
   "slug": "afrin-mehndi-artist",
   "name": "Afrin Mehndi Artist (AS Mehndi Studio)",
