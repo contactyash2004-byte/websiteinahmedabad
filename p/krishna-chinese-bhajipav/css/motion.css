@@ -36,7 +36,10 @@
 /* 5. small things that move */
 .btn.yel,.btn.red,#bar{position:relative;overflow:hidden}#bar{position:fixed}
 .btn.yel::after,.btn.red::after,#bar::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-18deg);animation:shine 4.2s ease-in-out infinite;pointer-events:none}@keyframes shine{0%,62%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(460%) skewX(-18deg)}}
-.circles a{position:relative}.circles a::before{content:"";position:absolute;z-index:1;top:-5px;left:50%;width:102px;height:102px;margin-left:-51px;border-radius:50%;border:3px dashed #E3141D;animation:spin 16s linear infinite;pointer-events:none}.circles a:nth-child(2n)::before{animation-direction:reverse;border-color:#FF7A00}
+/* mood circles: the photo's own border glows softly from behind; the light turns inside its own space, never over a neighbour or the name */
+.circles{gap:22px;padding-top:18px;margin-top:4px}.circles a{position:relative;isolation:isolate}.circles b{margin-top:15px}
+.circles a::before{content:"";position:absolute;z-index:-1;top:-5px;left:50%;width:102px;height:102px;margin-left:-51px;border-radius:50%;background:conic-gradient(#FFC700,#FF7A00,#E3141D,#FF9500,#FFE34D,#FF7A00,#E3141D,#FFC700);filter:blur(6px);opacity:.85;animation:spin 7s linear infinite;pointer-events:none}
+.circles a:nth-child(2n)::before{animation-direction:reverse}.circles a:hover::before{opacity:1;filter:blur(8px)}
 .tag{animation:beat 3.4s ease-in-out infinite}
 .wi svg{animation:hop 2.8s ease-in-out infinite}@keyframes hop{0%,70%,100%{translate:0 0}80%{translate:0 -5px;rotate:-7deg}90%{translate:0 0;rotate:5deg}}
 .jj img{animation:spin 18s linear infinite}.up{animation:bob 7s ease-in-out infinite}
@@ -45,5 +48,5 @@
 .bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{scale:1.22;rotate:-8deg}}
 
 .zz,.zz *,.zz::before,.zz::after,.zz *::before,.zz *::after{animation-play-state:paused!important}
-@media(min-width:900px){.tick p{font-size:23px;padding:15px 0 11px}.tick img{width:42px;height:42px}.tick span{padding-right:36px;gap:12px}.circles a::before{width:144px;height:144px;margin-left:-72px;top:-6px}}
-@media(prefers-reduced-motion:reduce){.sparks,.ring,.stk::after,.circles a::before{display:none}.tick p{width:auto;overflow:hidden}}
+@media(min-width:900px){.tick p{font-size:23px;padding:15px 0 11px}.tick img{width:42px;height:42px}.tick span{padding-right:36px;gap:12px}.circles{gap:30px}.circles a::before{width:144px;height:144px;margin-left:-72px;top:-6px;filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){.sparks,.ring,.stk::after{display:none}.circles a::before{animation:none}.tick p{width:auto;overflow:hidden}}
