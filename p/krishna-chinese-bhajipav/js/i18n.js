@@ -44,7 +44,7 @@ window.I18N = {
  shut:['<b>અત્યારે બંધ</b> · સવારે {h} ખુલશે','<b>अभी बंद है</b> · सुबह {h} खुलेगा','<b>Closed now</b> · opens at {h}'],
 
  yr:['<b>20</b> વર્ષથી વસ્ત્રાલમાં','<b>20</b> साल से वस्त्राल में','<b>20</b> years in Vastral'],
- h1:['સ્વાદના <em>શોખીનોનું</em> સરનામું','स्वाद के <em>शौकीनों</em> का पता','Where Vastral comes <em>hungry</em>'],
+ h1:['સ્વાદના <em>શોખીનોનું</em> સરનામું','स्वाद के <em>शौकीनों</em> का पता','The Address for <em>Food Lovers</em>'],
  lead:['તવા પરથી ઊતરેલું ભાજીપાઉં, કડાઈમાંથી નીકળેલા નૂડલ્સ. મેનુ જુઓ, ઉમેરો અને WhatsApp પર ઓર્ડર કરો.','तवे से उतरी भाजीपाव, कड़ाही से निकले नूडल्स। मेनू देखें, जोड़ें और WhatsApp पर ऑर्डर करें।','Bhajipav off the tava, noodles out of the wok. Browse the menu, add your dishes and order on WhatsApp.'],
  how_get:['ઓર્ડર કેવી રીતે લેશો?','ऑर्डर कैसे लेंगे?','How would you like your order?'],
  delivery:['હોમ ડિલિવરી','होम डिलीवरी','Home delivery'], delivery_s:['{free} km સુધી ફ્રી','{free} km तक फ्री','Free up to {free} km'],
