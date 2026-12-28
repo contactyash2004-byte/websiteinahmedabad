@@ -15,21 +15,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E4F4FD">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.svg?v=4" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/style.css?v=4">
+<script>(h=>{h&&location.replace(h)})({"#about":"about.html","#awards":"about.html#awards","#brand":"brand.html"}[location.hash]);document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="20 5 462 630">
-    <g fill="currentColor">
-      <path d="M111 69C111 40 130 9 165 9H345C380 9 395 40 395 69Z"/>
-      <path d="M65 288V120Q65 94 91 94H410Q436 94 436 120V288H390V160Q390 135 365 135H136Q111 135 111 160V288Z"/>
-      <path d="M65 351H109C110 395 125 430 157 457L222 508Q250 528 278 508L348 448C378 425 388 395 388 351H441V520Q441 550 411 550H95Q65 550 65 520Z"/>
-      <path d="M108 571H392C388 605 370 631 335 631H165C125 631 108 605 108 571Z"/>
-    </g>
-    <path class="mark-pulse" d="M24 324H105C125 324 130 300 137 282C148 252 160 248 175 248C202 248 207 290 217 330C235 400 250 428 287 428C325 428 333 400 340 365C346 335 355 322 375 322H477" fill="none" stroke-width="38"/>
+  <symbol id="mark" viewBox="40 40 950 1290">
+    <clipPath id="cut"><path d="M0 0H1040V588H0ZM0 701H1040V1360H0Z"/></clipPath>
+    <path fill="#2A00A8" d="M211 183C211 118 244 49 318 49H710C780 51 834 100 831 183ZM226 1185H846C842 1250 806 1316 738 1316H350C272 1314 222 1258 226 1185Z"/>
+    <rect clip-path="url(#cut)" fill="#2A00A8" x="118" y="202" width="821" height="962" rx="58"/>
+    <path fill="#fff" d="M529 344C640 356 760 380 822 411C826 470 830 530 829 600C829 850 730 985 529 1056C328 985 228 850 228 600C227 530 230 470 234 411C296 378 418 354 529 344Z"/>
+    <path clip-path="url(#cut)" fill="none" stroke="#FF7A2B" stroke-width="24" d="M529 344C640 356 760 380 822 411C826 470 830 530 829 600C829 850 730 985 529 1056C328 985 228 850 228 600C227 530 230 470 234 411C296 378 418 354 529 344Z"/>
+    <path fill="none" stroke="#0057FF" stroke-width="80" stroke-linejoin="round" d="M51 648H236C300 640 276 494 360 493C480 497 402 860 592 859C722 852 650 648 762 644H976"/>
   </symbol>
   <symbol id="shield" viewBox="0 0 24 24">
     <path d="M12 2.2 20 5v6.2c0 5-3.3 8.6-8 10.6-4.7-2-8-5.6-8-10.6V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -40,14 +39,16 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="SenseGuard, back to top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>SenseGuard</span></a>
+  <a class="brand" href="index.html" aria-label="SenseGuard, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>SenseGuard</span></a>
   <nav id="menu" aria-label="Main">
-    <a href="#about">About us</a>
-    <a href="#senseguard">How it works</a>
-    <a href="#model">Model</a>
-    <a href="#impact">Impact</a>
-    <a href="#awards">Awards</a>
-    <a href="#brand">Brand</a>
+    <a href="about.html">About us</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#innovation">Innovation</a>
+    <a href="index.html#model">Model</a>
+    <a href="index.html#impact">Impact</a>
+    <a href="index.html#price">Price</a>
+    <a href="about.html#awards">Awards</a>
+    <a href="brand.html">Brand</a>
   </nav>
   <button class="btn btn-small" data-video>Watch our video</button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span class="vh">Menu</span><i></i><i></i></button>
@@ -73,52 +74,6 @@
   </div>
   <div class="hero-product"><img src="assets/images/hero-wearable.webp" width="846" height="672" alt="The SenseGuard wearable: a blue denim wrist cover, two soft finger sensors on a coiled cable and a small cat-shaped sensor holder." fetchpriority="high">
     <ul class="chips" aria-hidden="true"><li>Heart rate</li><li>Skin conductance</li><li>Skin temperature</li><li>Movement</li></ul></div>
-</section>
-
-<!-- ABOUT US -->
-<section class="about wrap" id="about">
-  <p class="tag"><svg aria-hidden="true"><use href="#shield"/></svg>Conrad: Story</p>
-  <div class="team">
-    <div class="team-copy">
-      <h2>Our team</h2>
-      <p class="big">We're two brothers from Delhi. I'm Vidit, a Grade 11 student at Sanskriti School, New Delhi, India. I handle the research and the hardware. My brother Siddhant, a Grade 8 student at the same school, builds machine learning and the app.</p>
-      <p>We're grateful to our mentors, and to the children, families and teachers at Our Champ Autism Special School, who helped us test SenseGuard.</p>
-    </div>
-    <figure class="team-a"><img loading="lazy" src="assets/images/team-vidit.jpg" width="1280" height="960" alt="Vidit at his desk with the sensors on his fingers, the circuit board beside him and live readings on a laptop."><figcaption>Vidit, research and hardware</figcaption></figure>
-    <div class="team-b slot"><svg aria-hidden="true"><use href="#shield"/></svg><p>Siddhant, machine learning and the app</p><span class="todo">Photo to be added</span></div>
-  </div>
-</section>
-
-<section class="started" aria-labelledby="started-h">
-  <div class="wrap">
-    <h2 id="started-h">How it started</h2>
-    <p class="started-lead">In my school, I watched a classmate with autism have a sensory meltdown. I wanted to help him, but I didn't know how. Everyone around him only noticed once it had already started. I kept asking myself one question:</p>
-    <p class="question">what if we could catch the signs before anyone could see them?</p>
-    <p class="started-lead end">That question became SenseGuard.</p>
-    <div class="portrait">
-      <img loading="lazy" src="assets/images/story-portrait.jpg" width="506" height="458" alt="A pencil portrait of Vidit with glasses, curly hair, a patterned shirt and folded arms, drawn by a young artist with autism.">
-      <p>Later, a young artist with autism drew my portrait and didn't miss a single detail. <strong>I built SenseGuard to notice them back.</strong></p>
-    </div>
-  </div>
-</section>
-
-<section class="purpose wrap">
-  <div class="mission"><h2>Mission</h2><p>To give every autistic child a quiet early warning, so the people who care for them can step in before distress turns into a meltdown.</p></div>
-  <div class="vision"><h2>Vision</h2><p>A world where no child's distress goes unnoticed, and where a caring wearable is affordable for every family, school and clinic in India and beyond.</p></div>
-</section>
-
-<section class="values" aria-labelledby="values-h">
-  <div class="wrap values-head">
-    <h2 id="values-h">Values</h2>
-    <div class="arrows"><button data-scroll="-1" aria-label="Previous value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button data-scroll="1" aria-label="Next value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-  </div>
-  <ul class="rail" id="rail" tabindex="0" aria-label="Our values">
-    <li class="v1"><h3>It learns the Child, Not Autism.</h3><p>SenseGuard learns each child's own calm, not a textbook idea of autism.</p></li>
-    <li class="v2"><h3>Dignity and privacy</h3><p>Children's data stays private, and no child is ever named.</p></li>
-    <li class="v3"><h3>Honest science</h3><p>We share what our pilot shows and what it doesn't yet show.</p></li>
-    <li class="v4"><h3>Made to be worn</h3><p>Soft, playful and comfortable, so children are happy to wear it.</p></li>
-    <li class="v5"><h3>Affordable by design</h3><p>Built so families and schools in India can actually use it.</p></li>
-  </ul>
 </section>
 
 <!-- ABOUT SENSEGUARD -->
@@ -169,12 +124,46 @@
 
 <section class="how wrap" id="how">
   <svg class="si" aria-hidden="true"><use href="#shield"/></svg><h2>How it works</h2>
+  <div class="flow">
+    <h3>What is a sensory meltdown?</h3>
+    <ol>
+      <li class="f-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b>Sensory overload</b></li>
+      <li class="f-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-6 .5A3.500 3.500 0 0 0 4 12a3.500 3.500 0 0 0 3 6 3 3 0 0 0 5 1zm0 0a3 3 0 0 1 6 .5A3.500 3.500 0 0 1 20 12a3.500 3.500 0 0 1-3 6 3 3 0 0 1-5 1"/></svg><b>Sympathetic nervous system activates</b><span>Fight-or-flight response</span></li>
+      <li class="f-row"><ol>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Adrenaline surge</b></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-6 .5A3.500 3.500 0 0 0 4 12a3.500 3.500 0 0 0 3 6 3 3 0 0 0 5 1zm0 0a3 3 0 0 1 6 .5A3.500 3.500 0 0 1 20 12a3.500 3.500 0 0 1-3 6 3 3 0 0 1-5 1"/></svg><b>Amygdala dominates</b><span>Threat response</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.600 5.600 12.800 12.800"/></svg><b>Prefrontal cortex temporarily goes offline</b></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-5a6 6 0 0 1 12 0v5M4 21h16v-3H4zM12 2v2M3.500 6 5 7m15.500-1L19 7"/></svg><b>Brain enters survival mode</b></li>
+      </ol></li>
+      <li class="f-window"><div><b>Invisible Window</b><span>Early physiological changes</span></div><ul aria-label="Signals that change"><li>Heart rate</li><li>Skin conductance</li><li>Skin temperature</li><li>Movement</li></ul><em>SenseGuard is designed to find this window</em></li>
+      <li class="f-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4m0 3v.1"/></svg><b>Visible distress</b></li>
+      <li class="f-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.500 5.500L20 5l-2 5.500 4 2.500-5 1.500 1 5.500-4.500-3L11 22l-1.500-5.500L4 18l2-5-4-2.500L7.500 9 7 3.500 11 7z"/></svg><b>Sensory meltdown</b></li>
+    </ol>
+  </div>
+  <h3 class="steps-h">What SenseGuard does</h3>
   <ol class="steps">
     <li><h3>Four biosensors in one wearable</h3><p>A pulse sensor for heart rate and its variability, a skin conductance sensor, a skin temperature sensor and a motion sensor for repetitive movement. All four share one data bus and one clock.</p></li>
     <li><h3>Fourteen features</h3><p>Fourteen features are taken from these signals.</p></li>
     <li><h3>A model of each child's own baseline</h3><p>A Random Forest model learns each child's own baseline. Many decision trees each vote calm or rising, and the majority decides, so a single flickering reading doesn't set off a false alarm.</p></li>
     <li><h3>An alert to the caregiver's phone</h3><p>When the vote turns to rising, SenseGuard alerts the caregiver's phone.</p></li>
   </ol>
+</section>
+
+<!-- INNOVATION -->
+<section class="innov wrap" id="innovation">
+  <svg class="si" aria-hidden="true"><use href="#shield"/></svg><h2>Innovation</h2>
+  <p class="big">Predictive. Personalised. Affordable.</p>
+  <table>
+    <thead><tr><th scope="col">Existing wearables</th><th scope="col"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>SenseGuard</th></tr></thead>
+    <tbody>
+      <tr><td>Monitor stress</td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Predicts sensory overload</td></tr>
+      <tr><td>One-size-fits-all</td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Personalised AI</td></tr>
+      <tr><td>Not autism-specific</td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Designed for children with ASD</td></tr>
+      <tr><td>Passive monitoring</td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Real-time caregiver alerts</td></tr>
+      <tr><td>Expensive</td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Affordable by design</td></tr>
+      <tr><td>Standalone devices</td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Multi-caregiver and school integration</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section class="different">
@@ -289,9 +278,20 @@
   <div class="reach-card">
     <h2>Reaching people</h2>
     <p>We're starting through special schools, hospitals, government early intervention centres and families, with short videos for parents on social media and demos at medical conferences.</p>
-    <p>We've been invited to Apollo's healthcare IT conference, where we'll give doctors free samples. Later, we want to license our model to wearable makers like Empatica.</p>
-    <p class="todo">Price line to be added</p>
+    <p>We've been invited to Apollo's healthcare IT conference, where we'll give doctors free samples. Later, we want to license our model to wearable makers.</p>
   </div>
+</section>
+
+<!-- PRICE -->
+<section class="price wrap" id="price">
+  <svg class="si" aria-hidden="true"><use href="#shield"/></svg><h2>Price</h2>
+  <p class="big">One device, plus a small monthly fee.</p>
+  <ul>
+    <li><h3>Parents</h3><p class="amt">₹9,000</p><p>+ ₹100 a month</p></li>
+    <li><h3>Private schools, hospitals and clinics</h3><p class="amt">₹8,800</p><p>+ ₹110 a month</p></li>
+    <li><h3>Government schools, hospitals and clinics</h3><p class="amt">₹8,500</p><p>+ ₹120 a month</p></li>
+  </ul>
+  <p class="fine">Target prices, before tax. Each one is under the ₹15,000 limit of the government's ADIP aid scheme.</p>
 </section>
 
 <!-- PAPERS -->
@@ -323,33 +323,10 @@
   </div>
 </section>
 
-<!-- AWARDS -->
-<section class="awards" id="awards">
-  <div class="wrap">
-    <svg class="si" aria-hidden="true"><use href="#shield"/></svg><h2>Awards and recognition</h2>
-    <ul>
-      <li><b>Second place in India</b><span>Samsung Solve for Tomorrow</span></li>
-      <li><b>Semi-finalist</b><span>IJSI research award</span></li>
-      <li><b>Representing Delhi</b><span>National Children's Science Congress</span></li>
-      <li><b class="todo">Fourth award</b><span>To be added</span></li>
-      <li><b>Provisionally accepted</b><span>Research paper</span></li>
-      <li><b>Application filed</b><span>Patent</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- BRAND -->
-<section class="brandsec wrap" id="brand">
-  <p class="tag"><svg aria-hidden="true"><use href="#shield"/></svg>Conrad: Brand</p>
-  <h2>Brand</h2>
-  <div class="brandgrid">
-    <div class="bg-logo"><svg aria-hidden="true"><use href="#mark"/></svg><div><h3>Logo</h3><p>A shield, for protection, holding a pulse line, for the body's signals.</p><span class="todo">Final logo file to be added</span></div></div>
-    <div class="bg-name"><h3>Name</h3><p>SenseGuard: it senses the child, and guards them from distress.</p></div>
-    <div class="bg-colours"><h3>Colours</h3><p>Blue and rust: calm and warm. These match the video's title cards.</p>
-      <ul><li class="c1"><b>Navy</b><span>for trust</span><code>#0B1D3A</code></li><li class="c2"><b>Sky blue</b><span>for SENSE</span><code>#5FD3FF</code></li><li class="c3"><b>Amber</b><span>for GUARD</span><code>#FFB547</code></li></ul></div>
-    <div class="bg-voice"><h3>Voice</h3><p>Warm, plain and honest. We talk to parents, teachers and doctors as people, not patients. We say what our results show and what they don't yet show.</p></div>
-    <div class="bg-design"><h3>Design</h3><p>Soft rounded shapes, lots of white space, and the shield repeated as a small icon on each section. Photos of real hands and real hardware, never stock images of children.</p></div>
-  </div>
+<!-- MORE PAGES -->
+<section class="more wrap" aria-label="More about SenseGuard">
+  <a href="about.html"><img loading="lazy" src="assets/images/team-vidit-siddhant.jpg" width="1330" height="960" alt=""><span><b>About us and awards</b>Our team, how it started, and recognition so far</span></a>
+  <a class="m-brand" href="brand.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Brand</b>Logo, colours, voice and design</span></a>
 </section>
 </main>
 
@@ -358,13 +335,14 @@
     <svg class="foot-mark" aria-hidden="true"><use href="#mark"/></svg>
     <p class="foot-line">Predicting sensory overload. Protecting childhood.</p>
     <button class="btn btn-sky" data-video>Watch the Conrad video</button>
+    <nav class="foot-nav" aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About us</a><a href="about.html#awards">Awards</a><a href="brand.html">Brand</a></nav>
     <div class="foot-row"><p>Contact: <span id="email"><span class="todo">team email to be added</span></span></p><p>Built by Vidit and Siddhant Bhayana, Delhi</p><a href="#top">Back to top</a></div>
   </div>
 </footer>
 
 <dialog id="video" aria-label="SenseGuard video"><button class="close" data-close aria-label="Close">&times;</button><div class="frame" id="frame"></div></dialog>
 <dialog id="light" aria-label="Photo"><button class="close" data-close aria-label="Close">&times;</button><img alt=""><p></p></dialog>
-<script src="js/config.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -2,6 +2,9 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const cfg = window.SENSEGUARD || {}, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+  // Smooth scrolling only for clicks on the same page; links from another page land straight on the section
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 300));
+
   // Navigation
   const nav = $('#nav'), menu = $('#menu'), burger = $('#burger');
   const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); nav.classList.toggle('on', o || scrollY > 30); };
@@ -31,8 +34,9 @@
 
   // Values rail
   const rail = $('#rail');
-  $$('[data-scroll]').forEach(b => b.onclick = () => rail.scrollBy({ left: b.dataset.scroll * 390, behavior: still ? 'auto' : 'smooth' }));
+  if (rail) $$('[data-scroll]').forEach(b => b.onclick = () => rail.scrollBy({ left: b.dataset.scroll * 390, behavior: still ? 'auto' : 'smooth' }));
 
+  if ($('#sim')) {
   // Signal shapes (illustrative)
   const S = 0.36, E = 0.76, ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const noise = (x, k) => Math.sin(x * 41 + k) * .5 + Math.sin(x * 97 + k * 2.300) * .3 + Math.sin(x * 211 + k * 5) * .2;
@@ -86,13 +90,16 @@
   // Scroll: nav background, and an exploded view that glides after the scroll
   const ex = $('#explode'), st = $('.explode-stage'); let goal = 0, now = 0, gliding = false;
   const glide = () => { now += (goal - now) * .07; if (Math.abs(goal - now) < .001) now = goal; st.style.setProperty('--e', now.toFixed(4)); if (now !== goal) requestAnimationFrame(glide); else gliding = false; };
-  const onScroll = () => { nav.classList.toggle('on', scrollY > 30 || menu.classList.contains('open'));
+  const onScroll = () => {
     if (still) return; const r = ex.getBoundingClientRect(), v = Math.min(1, Math.max(0, (-r.top / (r.height - innerHeight) + .12) / .72));
     goal = v * v * (3 - 2 * v); if (goal !== now && !gliding) { gliding = true; requestAnimationFrame(glide); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   st.style.setProperty('--e', still ? 1 : 0);
+  }
+  const bar = () => nav.classList.toggle('on', scrollY > 30 || menu.classList.contains('open'));
+  addEventListener('scroll', bar, { passive: true }); bar();
 
   // Soft reveal for a few key blocks
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  if (!still) $$('main h2,.team figure,.started-lead,.question,.portrait,.purpose>div,.rail li,.name-split p,.ratios>div,.problem-copy p,.window-copy p,.sim,.steps li,.huge,.wavemap figure,.bento figure,.protos li,.hardest,.numbers>div,.helps dl>div,.reach-card,.papers li,.grid button,.awards li,.brandgrid>div,.foot-line').forEach(e => { const i = [...e.parentNode.children].filter(c => c.tagName === e.tagName).indexOf(e); e.style.setProperty('--d', Math.min(i, 5) * .09 + 's'); e.classList.add('rv'); io.observe(e); });
+  if (!still) $$('main h2,.team figure,.started-lead,.question,.portrait,.purpose>div,.rail li,.name-split p,.ratios>div,.problem-copy p,.window-copy p,.sim,.steps li,.huge,.wavemap figure,.bento figure,.protos li,.hardest,.numbers>div,.helps dl>div,.reach-card,.papers li,.grid button,.awards li,.flow>ol>li,.price li,.more a,.innov table,.brandgrid>div,.foot-line').forEach(e => { const i = [...e.parentNode.children].filter(c => c.tagName === e.tagName).indexOf(e); e.style.setProperty('--d', Math.min(i, 5) * .09 + 's'); e.classList.add('rv'); io.observe(e); });
 })();
