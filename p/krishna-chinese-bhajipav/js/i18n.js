@@ -1,6 +1,7 @@
 /* All site text in 3 languages. Order in every line: [ગુજરાતી, हिन्दी, English]
    {free} {extra} {max} {phone} {n} are filled in from js/config.js or by the page. */
 window.I18N = {
+ swipe:['બાજુ પર સરકાવો, હજી વાનગીઓ છે','साइड में सरकाएं, और डिश हैं','Swipe sideways for more'],
  er_guests:['મહેમાનોની સંખ્યા લખો.','मेहमानों की संख्या लिखें।','Enter the number of guests.'],
  c_fine:['ભાવ મહેમાનોની સંખ્યા અને મેનુ પ્રમાણે ફોન કે WhatsApp પર મળશે.','भाव मेहमानों की संख्या और मेनू के हिसाब से फ़ोन या WhatsApp पर मिलेगा।','The price depends on your guest count and menu. You get it by phone or WhatsApp.'],
  c_home:['રોજનું મેનુ','रोज़ का मेनू','Everyday menu'],

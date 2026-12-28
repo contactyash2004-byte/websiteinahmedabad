@@ -182,7 +182,7 @@ wide.addEventListener('change',close);
 var arrows=$$('.arr').map(function(h){
   var r=$('#'+h.dataset.for);
   h.innerHTML='<button data-d="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-d="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
-  var b=$$('button',h),sync=function(){var m=r.scrollWidth-r.clientWidth;h.hidden=m<4;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft>m-4};
+  var b=$$('button',h),bar=r.id==='specials'&&$('#swipe b'),sync=function(){var m=r.scrollWidth-r.clientWidth;if(bar){var w=r.clientWidth/r.scrollWidth*100;bar.style.width=w+'%';bar.style.left=(m>0?r.scrollLeft/m:0)*(100-w)+'%';if(r.scrollLeft>30)r.classList.remove('nudge')}h.hidden=m<4;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft>m-4};
   h.onclick=function(e){var x=e.target.closest('button');if(x)r.scrollBy({left:x.dataset.d*r.clientWidth*.8,behavior:still?'auto':'smooth'})};
   r.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
   var from=null,left=0,moved=false;
@@ -193,6 +193,9 @@ var arrows=$$('.arr').map(function(h){
   r.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
   return function(){b[0].setAttribute('aria-label',t('prev'));b[1].setAttribute('aria-label',t('next'));sync()};
 });
+
+/* phones: when the specials come into view, slide them a little so people see that the row moves */
+if(!still&&matchMedia('(max-width:899px)').matches){var nio=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;nio.disconnect();var r=$('#specials');if(r.scrollLeft<4){r.classList.add('nudge');setTimeout(function(){r.classList.remove('nudge')},3600)}},{threshold:.55});nio.observe($('#specials'))}
 
 /* ---------- details from config ---------- */
 $$('[data-tel]').forEach(function(a){a.href='tel:'+C.phone});$$('[data-ph]').forEach(function(a){a.textContent=C.phoneText});
