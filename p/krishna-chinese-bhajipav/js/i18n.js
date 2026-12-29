@@ -32,7 +32,7 @@ window.I18N = {
  e3:['અહીંથી શરૂ કરો','यहां से शुरू करें','Start with one of these'],
  ct_b:['આખું કેટરિંગ મેનુ','पूरा कैटरिंग मेनू','Full catering menu'],
  more_c:['+ બીજા {n} વિભાગ','+ और {n} सेक्शन','+ {n} more sections'],
- sv3t:['{cn} વાનગીનું આખું મેનુ','{cn} डिश का पूरा मेनू','A full menu of {cn} dishes'],
+ sv3t:['પસંદગી માટે {cn} વાનગીઓનું અનોખું મેનુ','आपकी पसंद के लिए {cn} डिश का अनोखा मेनू','A unique menu of {cn} dishes to choose from'],
  sv1t:['Zomato અથવા અમારી પોતાની ડિલિવરી','Zomato या हमारी अपनी डिलीवरी','Zomato or our own delivery'],
  area:['વસ્ત્રાલ, અમદાવાદ','वस्त्राल, अहमदाबाद','Vastral, Ahmedabad'],
  title:['Krishna Chinese Bhajipav | વસ્ત્રાલ, અમદાવાદ','Krishna Chinese Bhajipav | वस्त्राल, अहमदाबाद','Krishna Chinese Bhajipav | Vastral, Ahmedabad'],
