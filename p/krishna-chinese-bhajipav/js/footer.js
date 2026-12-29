@@ -29,6 +29,6 @@ function fit(){
   set(big,W/4);set(sm,two?40:W/16);
 }
 new MutationObserver(fit).observe(sm.firstChild,{childList:true,characterData:true,subtree:true});
-addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}   // fit again when the real font arrives
 });
 })();
