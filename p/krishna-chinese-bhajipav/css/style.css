@@ -396,3 +396,6 @@ footer::before{opacity:.1}
 @media(min-width:1140px) and (max-width:1399px){.fin{gap:36px;grid-template-columns:1.15fr 1fr .7fr 1.65fr}.sos .so{min-width:0}.sos:not(.s3) .so{font-size:15px;gap:8px;padding-inline:8px}.sos:not(.s3) .so b{font-size:15px}}
 /* phones: the company line breaks right after the & */
 @media(min-width:700px){.pb{display:none}}@media(max-width:699px){.fco p{line-height:1.46;margin-top:12px}}
+/* Best Food Services: name of the catering side */
+.bfs{display:inline-flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 16px 6px;border-radius:14px;background:var(--y);color:var(--k);font-size:16px;font-weight:700;line-height:1.25}.bfs b{font-size:19px;font-weight:800;color:#C4101A}.cleft .bfs{margin-top:20px}.cleft .bfs+h2{margin-top:0}
+.cpage .brand b{white-space:nowrap}@media(max-width:480px){.cpage .brand b{font-size:19px}}

@@ -50,7 +50,7 @@ $('#catform').addEventListener('submit',function(e){
   e.preventDefault();var f=this,er=$('#err'),ks=picks();er.textContent='';
   if(!(+f.guests.value>0)){er.textContent=t('er_guests');f.guests.focus();return}
   if(!f.cname.value.trim()){er.textContent=t('er_name');f.cname.focus();return}
-  var L=['*કેટરિંગ પૂછપરછ / Catering enquiry*','','નામ / Name: '+f.cname.value.trim()];
+  var L=['*Best Food Services*','કેટરિંગ પૂછપરછ / Catering enquiry','','નામ / Name: '+f.cname.value.trim()];
   if(f.occ.value)L.push('પ્રસંગ / Occasion: '+f.occ.value);
   if(f.date.value)L.push('તારીખ / Date: '+f.date.value.split('-').reverse().join('-'));
   L.push('મહેમાન / Guests: '+f.guests.value);

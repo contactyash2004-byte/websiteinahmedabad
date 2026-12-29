@@ -61,8 +61,8 @@ var still=matchMedia('(prefers-reduced-motion: reduce)').matches,vidIO;
 function renderExtra(){
   $('#quick').innerHTML=['bp-special|1','nd-hakka|1','mn-dry|1'].map(function(k){var a=k.split('|'),it=ITEMS[a[0]];return '<li><img src="img/menu/'+it.id+'.webp" alt="" width="52" height="52" loading="lazy"><div><b>'+nm(it)+'</b><span>'+t(it.cat.v[a[1]])+(chaasOk(it,a[1])?' <em>'+t('chaastag')+'</em>':'')+'</span></div><strong>'+rs(it.p[a[1]])+'</strong><span class="ct" data-k="'+k+'">'+ctrl(it,+a[1])+'</span></li>'}).join('');
   var L=LG[lang];
-  $('#ctiles').innerHTML=CT.map(function(c){return '<a href="catering.html#c-'+c.id+'"><img src="img/cater/'+c.id+'.webp" alt="" width="640" height="640" loading="lazy"><b>'+c.n[L]+'</b><span>'+t('found',{n:c.items.length})+'</span></a>'}).join('');
-  $$('[data-cats]').forEach(function(x){var n=+x.dataset.cats;x.innerHTML=CT.filter(function(c){return ['farsan','sabzi','chaat','chinese','bengali'].indexOf(c.id)>=0}).slice(0,n).map(function(c){return '<a href="catering.html#c-'+c.id+'">'+c.n[L]+'</a>'}).join('')+'<a href="catering.html">'+t('more_c',{n:CT.length-5})+'</a>'});
+  $('#ctiles').innerHTML=CT.map(function(c){return '<a href="best-food-services#c-'+c.id+'"><img src="img/cater/'+c.id+'.webp" alt="" width="640" height="640" loading="lazy"><b>'+c.n[L]+'</b><span>'+t('found',{n:c.items.length})+'</span></a>'}).join('');
+  $$('[data-cats]').forEach(function(x){var n=+x.dataset.cats;x.innerHTML=CT.filter(function(c){return ['farsan','sabzi','chaat','chinese','bengali'].indexOf(c.id)>=0}).slice(0,n).map(function(c){return '<a href="best-food-services#c-'+c.id+'">'+c.n[L]+'</a>'}).join('')+'<a href="best-food-services">'+t('more_c',{n:CT.length-5})+'</a>'});
 }
 /* jump to a category even while a search is on */
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#c-"]');if(!a)return;e.preventDefault();clearSearch();var t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -175,7 +175,7 @@ if(!still&&matchMedia('(max-width:899px)').matches){var nio=new IntersectionObse
 
 /* ---------- details from config ---------- */
 $$('[data-tel]').forEach(function(a){a.href='tel:'+C.phone});$$('[data-ph]').forEach(function(a){a.textContent=C.phoneText});
-$$('[data-map]').forEach(function(a){a.href=C.mapUrl});$$('[data-ig]').forEach(function(a){a.href=C.instagram});$$('[data-zomato]').forEach(function(a){a.href=C.zomatoUrl});$$('[data-wacat]').forEach(function(a){a.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent('*કેટરિંગ / Catering*\nમારે કેટરિંગ વિશે જાણવું છે.')});$$('[data-swiggy]').forEach(function(a){a.href=C.swiggyUrl});$$('[data-ownly]').forEach(function(a){a.href=C.ownlySite});
+$$('[data-map]').forEach(function(a){a.href=C.mapUrl});$$('[data-ig]').forEach(function(a){a.href=C.instagram});$$('[data-zomato]').forEach(function(a){a.href=C.zomatoUrl});$$('[data-wacat]').forEach(function(a){a.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent('*Best Food Services (કેટરિંગ / Catering)*\nમારે કેટરિંગ વિશે જાણવું છે.')});$$('[data-swiggy]').forEach(function(a){a.href=C.swiggyUrl});$$('[data-ownly]').forEach(function(a){a.href=C.ownlySite});
 if(matchMedia('(min-width:900px)').matches)$$('.faq details').forEach(function(d){d.open=true});   // computer: answers open, so both columns are full
 (function(){var d=document.getElementById('vdlg'),b=d.querySelector('.vbox'),u='https://drive.google.com/file/d/'+C.videoId;
 document.getElementById('vout').href=u+'/view';
@@ -187,7 +187,6 @@ var h12=function(h){return (h%12||12)+' '+(h<12?'AM':'PM')};
 $$('[data-hours]').forEach(function(a){a.textContent=h12(C.openHour)+' – '+h12(C.closeHour)});
 var hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date())%24,isOpen=hr>=C.openHour&&hr<C.closeHour;
 $('#status').classList.toggle('shut',!isOpen);
-$('#credits').innerHTML=(window.CREDITS||[]).map(function(c){return '<li><a href="'+esc(c[3])+'" target="_blank" rel="noopener">'+esc(c[0])+'</a>, '+esc(c[1])+', '+esc(c[2])+'</li>'}).join('');
 
 /* ---------- language ---------- */
 function setLang(l){
