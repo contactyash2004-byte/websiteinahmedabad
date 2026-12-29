@@ -5,7 +5,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var CT=window.CATER,F=C.free,T=window.I18N,LG={gu:0,hi:1,en:2},lang='gu';
 try{var ln=(location.search.match(/[?&]lang=(gu|hi|en)/)||[])[1]||localStorage.getItem('krishna-lang');if(ln in LG)lang=ln}catch(e){}
 /* text in the chosen language; {name} parts are filled from v or config */
-function t(k,v){var x=T[k][LG[lang]];return x.replace(/\{(\w+)\}/g,function(m,n){return v&&n in v?v[n]:n==='free'?D.freeKm:n==='extra'?rs(D.perExtraKm):n==='max'?D.maxKm:n==='phone'?C.phoneText:n==='tel'?'tel:'+C.phone:n==='items'?Object.keys(ITEMS).length:n==='cc'?CT.length:n==='cn'?CT.reduce(function(a,c){return a+c.items.length},0):m})}
+function t(k,v){var x=T[k][LG[lang]];return x.replace(/\{(\w+)\}/g,function(m,n){return v&&n in v?v[n]:n==='extra'?rs(D.perKm):n==='max'?D.maxKm:n==='phone'?C.phoneText:n==='tel'?'tel:'+C.phone:n==='items'?Object.keys(ITEMS).length:n==='cc'?CT.length:n==='cn'?CT.reduce(function(a,c){return a+c.items.length},0):m})}
 function nm(it){return lang==='hi'?HI[it.id]:lang==='en'?it.en:it.gu}
 function sub(it){return lang==='en'?'':it.en}
 var rs=function(n){return '₹'+n};
@@ -21,8 +21,7 @@ function save(){try{localStorage.setItem('krishna-cart',JSON.stringify(S))}catch
 function deliveryFee(km){           // null = distance not chosen, -1 = too far, call us
   if(km==null)return null;
   if(km>D.maxKm)return -1;
-  if(km<=D.freeKm)return 0;
-  return Math.ceil(+(km-D.freeKm).toFixed(2))*D.perExtraKm;
+  return Math.ceil(km)*D.perKm;
 }
 function totals(){
   var sub=0,n=0;Object.keys(S.cart).forEach(function(k){var a=k.split('|');sub+=ITEMS[a[0]].p[a[1]]*S.cart[k];n+=S.cart[k]});
@@ -113,8 +112,8 @@ function toast(m,k){var x=$('#toast');x.innerHTML='<img src="'+GI[k]+'" alt="" w
 function setMode(m){S.mode=m;update()}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);if(b.dataset.go)$('#menu').scrollIntoView({behavior:'smooth'})}});
 
-var chipsKm=[D.freeKm,D.freeKm+1,D.freeKm+2,D.freeKm+3];
-function renderKm(){$('#kms').innerHTML=chipsKm.map(function(k,i){return '<button type="button" data-km="'+k+'"><b>'+(i?k+' km':t('upto',{n:k}))+'</b><span>'+(i?'+'+rs(deliveryFee(k)):t('s_free'))+'</span></button>'}).join('')}
+var chipsKm=[1,2,3,5];
+function renderKm(){$('#kms').innerHTML=chipsKm.map(function(k){return '<button type="button" data-km="'+k+'"><b>'+k+' km'+'</b><span>'+'+'+rs(deliveryFee(k))+'</span></button>'}).join('')}
 $('#kms').onclick=function(e){var b=e.target.closest('[data-km]');if(b){S.km=+b.dataset.km;$('#km').value=S.km;$('#geo').textContent='';update()}};
 $('#km').oninput=function(){var v=parseFloat(this.value);S.km=v>0?v:null;$('#geo').textContent='';update()};
 $('#loc').onclick=function(){
@@ -141,7 +140,7 @@ function update(){
   var f=$('#sFee'),l=$('#sFeeL');
   if(S.mode==='takeaway'){l.textContent=t('takeaway');f.textContent=t('nochg')}
   else if(!del){l.textContent=t('which');f.textContent=t('pick')}
-  else{l.textContent=t('del')+(S.km?' ('+S.km+' km)':'');f.textContent=o.fee===null?t('pickkm'):o.fee===-1?t('callus'):o.fee===0?t('s_free'):rs(o.fee)}
+  else{l.textContent=t('del')+(S.km?' ('+S.km+' km)':'');f.textContent=o.fee===null?t('pickkm'):o.fee===-1?t('callus'):rs(o.fee)}
   $('#far').hidden=!(del&&o.fee===-1);
   $('#sTot').textContent=rs(o.total);
   $('#bar').hidden=!o.n;$('#barN').textContent=t('found',{n:o.n});$('#barT').textContent=rs(o.total);
@@ -159,7 +158,7 @@ $('#order').addEventListener('submit',function(e){
   var L=['*નવો ઓર્ડર / New order*',del?'*હોમ ડિલિવરી / Home delivery*':'*ટેકઅવે / Takeaway*',''];
   Object.keys(S.cart).forEach(function(k,i){var a=k.split('|'),it=ITEMS[a[0]];L.push((i+1)+'. '+it.en+(it.cat.v[a[1]]?' ('+it.cat.v[a[1]]+')':'')+' x '+S.cart[k]+' = '+rs(it.p[a[1]]*S.cart[k]))});
   if(g.soup||g.chaas)L.push('');if(g.soup)L.push('ફ્રી / FREE: '+g.soup+' x Manchow Soup');if(g.chaas)L.push('ફ્રી / FREE: '+g.chaas+' x છાશ / Chaas glass');
-  L.push('','Items: '+rs(o.sub));if(del)L.push('Delivery ('+S.km+' km): '+(o.fee?rs(o.fee):'Free'));L.push('*Total: '+rs(o.total)+'*','','નામ / Name: '+f.name.value.trim());
+  L.push('','Items: '+rs(o.sub));if(del)L.push('Delivery ('+S.km+' km): '+rs(o.fee));L.push('*Total: '+rs(o.total)+'*','','નામ / Name: '+f.name.value.trim());
   if(del)L.push('સરનામું / Address: '+f.addr.value.trim());else if(f.time.value)L.push('Pickup time: '+f.time.value);
   if(f.note.value.trim())L.push('સૂચના / Note: '+f.note.value.trim());
   wa(L.join('\n'));

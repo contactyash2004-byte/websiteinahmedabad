@@ -18,8 +18,7 @@ window.CONFIG = {
   },
 
   delivery: {
-    freeKm: 3,                     // told by client: free up to 3 km
-    perExtraKm: 10,                // PLACEHOLDER: Rs 10 for each km (or part of a km) after freeKm
+    perKm: 10,                     // PLACEHOLDER: Rs 10 for each km (or part of a km). Client: no free delivery, charge is per km
     maxKm: 10,                     // PLACEHOLDER: beyond this the site asks the customer to call
     roadFactor: 1.3                // "use my location" gives straight-line km; multiplied by this for road km
   }
