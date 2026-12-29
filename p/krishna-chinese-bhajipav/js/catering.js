@@ -66,7 +66,7 @@ $$('[data-tel]').forEach(function(a){a.href='tel:'+C.phone});$$('[data-ph]').for
 function setLang(l){
   lang=l;try{localStorage.setItem('krishna-lang',l)}catch(e){}
   document.documentElement.lang=l;document.title=t('c_title');
-  $$('[data-t]').forEach(function(e){e.innerHTML=t(e.dataset.t)});$$('[data-tp]').forEach(function(e){e.placeholder=t(e.dataset.tp)});$$('[data-ta]').forEach(function(e){e.setAttribute('aria-label',t(e.dataset.ta))});
+  $$('[data-t]').forEach(function(e){var v=t(e.dataset.t);if(e.innerHTML!==v)e.innerHTML=v});$$('[data-tp]').forEach(function(e){e.placeholder=t(e.dataset.tp)});$$('[data-ta]').forEach(function(e){e.setAttribute('aria-label',t(e.dataset.ta))});
   $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});$('#err').textContent='';
   render();picks();search();
 }

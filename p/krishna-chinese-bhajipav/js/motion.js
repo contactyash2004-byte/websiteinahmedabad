@@ -54,3 +54,10 @@ document.addEventListener('click',function(e){
   g.animate([{transform:'none',opacity:1},{transform:'translate('+x*.4+'px,'+(y*.4-90)+'px) scale(.8) rotate(120deg)',opacity:1,offset:.45},{transform:'translate('+x+'px,'+y+'px) scale(.2) rotate(320deg)',opacity:.5}],{duration:750,easing:'cubic-bezier(.4,.1,.5,1)'}).onfinish=function(){g.remove();to.classList.remove('bump');void to.offsetWidth;to.classList.add('bump')};
 },true);
 })();
+/* the endless decorations wait until the page has loaded, so text and photos come first on slow phones */
+(function(){
+  if(!document.getAnimations||document.readyState==='complete')return;
+  var A=document.getAnimations().filter(function(a){return a.effect&&a.effect.getTiming().iterations===Infinity});
+  A.forEach(function(a){a.pause()});
+  addEventListener('load',function(){setTimeout(function(){A.forEach(function(a){try{if(a.playState==='paused'&&a.effect.target&&getComputedStyle(a.effect.target,a.effect.pseudoElement||null).animationPlayState!=='paused')a.play()}catch(e){}})},1800)});
+})();
