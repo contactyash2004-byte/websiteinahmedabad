@@ -9,7 +9,7 @@ window.I18N = {
  pc3:['ભાડું તમે સીધું એ એપને આપશો.','किराया आप सीधे उसी ऐप को देंगे।','You pay the fare directly in that app.'],
  pcfee:['એમની એપ પ્રમાણે','उनके ऐप के हिसाब से','As per their app'],
  ft_co:['KRISHNA PRODUCTS','KRISHNA PRODUCTS','KRISHNA PRODUCTS'],
- ft_cs:['ક્રિષ્ના ચાઈનીઝ ભાજીપાઉં અને પંજાબી &amp; બેસ્ટ ફૂડ સર્વિસીસ પાછળની અમારી મુખ્ય કંપની.','कृष्णा चाइनीज़ भाजीपाव और पंजाबी &amp; बेस्ट फ़ूड सर्विसेज़ के पीछे हमारी मुख्य कंपनी.','The main company behind Krishna Chinese Bhajipav, Punjabi &amp; Best Food Services.'],
+ ft_cs:['ક્રિષ્ના ચાઈનીઝ ભાજીપાઉં અને પંજાબી &amp; <br class="pb">બેસ્ટ ફૂડ સર્વિસીસ પાછળની અમારી મુખ્ય કંપની.','कृष्णा चाइनीज़ भाजीपाव और पंजाबी &amp; <br class="pb">बेस्ट फ़ूड सर्विसेज़ के पीछे हमारी मुख्य कंपनी.','The main company behind Krishna Chinese Bhajipav, Punjabi &amp; Best Food Services.'],
  ft_links:['ઝડપી લિંક','झटपट लिंक','Quick links'],
  ft_soc:['અમને ફોલો કરો','हमें फ़ॉलो करें','Follow us'],
  ft_app:['એપ પરથી મંગાવો','ऐप से मंगाएं','Order on an app'],
