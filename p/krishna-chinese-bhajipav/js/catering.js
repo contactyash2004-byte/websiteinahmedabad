@@ -4,7 +4,7 @@ var C=window.CONFIG,M=window.CATER,T=window.I18N,LG={gu:0,hi:1,en:2},lang='gu',S
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 try{var ln=(location.search.match(/[?&]lang=(gu|hi|en)/)||[])[1]||localStorage.getItem('krishna-lang');if(ln in LG)lang=ln}catch(e){}
 var ALL={},total=0;M.forEach(function(c){c.items.forEach(function(x){ALL[c.id+'|'+x[2]]={c:c,x:x};total++})});
-function t(k,v){return T[k][LG[lang]].replace(/\{(\w+)\}/g,function(m,n){return v&&n in v?v[n]:n==='cn'?total:n==='cc'?M.length:n==='phone'?C.phoneText:m})}
+function t(k,v){return T[k][LG[lang]].replace(/\{(\w+)\}/g,function(m,n){return v&&n in v?v[n]:n==='cn'?C.cateringCount:n==='cc'?M.length:n==='phone'?C.phoneText:m})}
 /* picked dishes: key = section|English name, so a language change keeps them */
 var P={};try{(JSON.parse(localStorage.getItem('krishna-cater')||'[]')).forEach(function(k){if(ALL[k])P[k]=1})}catch(e){}
 var opened={};

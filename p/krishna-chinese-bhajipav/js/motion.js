@@ -8,7 +8,7 @@ var zz=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 
 /* running strip, filled with the dishes shown under Krishna Special */
 var sp=$('#specials'),hero=$('.hero'),tick;
-if(sp&&hero){tick=document.createElement('div');tick.className='tick';tick.setAttribute('aria-hidden','true');tick.innerHTML='<div><p></p></div>';hero.after(tick);zz.observe(tick)}
+if(sp&&hero){tick=document.createElement('div');tick.className='tick';tick.setAttribute('aria-hidden','true');tick.innerHTML='<div><p></p></div>';($('.kpt')||hero).after(tick);zz.observe(tick)}
 function strip(){
   var h=$$('#specials .card').map(function(c){return '<span><img src="'+c.querySelector('img').getAttribute('src')+'" alt="" width="42" height="42">'+c.querySelector('h4').innerHTML+'</span>'}).join('');
   tick.querySelector('p').innerHTML=h+h;

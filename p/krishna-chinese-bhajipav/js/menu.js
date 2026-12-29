@@ -36,7 +36,6 @@ window.MENU = [
   ['nd-hakka','હક્કા નૂડલ્સ','Hakka Noodles',[60,100]],
   ['nd-schezwan','સેઝવાન નૂડલ્સ','Schezwan Noodles',[70,120]],
   ['nd-bombay','બોમ્બે નૂડલ્સ','Bombay Noodles',[70,120]],
-  ['nd-jain','જૈન સ્પે. નૂડલ્સ','Jain Sp. Noodles',[70,120],'j'],
   ['nd-paneer','પનીર ફ્રાઈડ નૂડલ્સ','Paneer Fried Noodles',[80,140]],
   ['nd-manchurian','મન્ચુરિયન નૂડલ્સ','Manchurian Noodles',[70,120]],
   ['nd-smanchurian','સેઝવાન મન્ચુરિયન નૂડલ્સ','Schezwan Manchurian Noodles',[80,140]],
@@ -76,7 +75,6 @@ window.MENU = [
   ['sp-hotsour','વેજ. હોટ એન્ડ સોર સૂપ','Veg. Hot & Sour Soup',[80]],
   ['sp-manchow','વેજ. મનચાઉ સૂપ','Veg. Manchow Soup',[80]],
   ['sp-manchurian','વેજ. મન્ચુરિયન સૂપ','Veg. Manchurian Soup',[80]],
-  ['sp-jain','વેજ. જૈન સ્પે. સૂપ','Veg. Jain Sp. Soup',[90],'j'],
   ['sp-american','અમેરિકન ચોપસી (સ્વીટ)','American Chopsuey (Sweet)',[100]],
   ['sp-chinese','ચાઈનીઝ ચોપસી (સ્પાઈસી)','Chinese Chopsuey (Spicy)',[100]]]},
  {id:'biryani', gu:'બિરયાની અને રાઈસ', en:'Biryani & Rice', v:[''], pic:'by-veg', k:'basmati punjabi', items:[
