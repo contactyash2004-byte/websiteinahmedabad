@@ -27,6 +27,18 @@
   });
   vd.addEventListener('close', () => frame.innerHTML = '');
 
+  // Video testimonials: one large play button, then the normal controls; only one plays at a time
+  const clips = $$('.t-video video');
+  clips.forEach(v => {
+    const b = document.createElement('button');
+    b.className = 't-play'; b.type = 'button'; b.setAttribute('aria-label', 'Play ' + v.getAttribute('aria-label').toLowerCase());
+    b.innerHTML = '<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z" fill="currentColor"/></svg></i>';
+    v.controls = false; v.parentNode.append(b);
+    b.onclick = () => { b.remove(); v.controls = true; v.focus(); v.play(); };
+    v.addEventListener('play', () => clips.forEach(o => o !== v && o.pause()));
+  });
+  $$('[data-video]').forEach(b => b.addEventListener('click', () => clips.forEach(v => v.pause())));
+
   // Photo viewer
   const light = $('#light');
   $$('#grid button').forEach(b => b.onclick = () => { const i = $('img', b), t = $('img', light); t.src = i.src; t.alt = i.alt; $('p', light).textContent = i.alt; light.showModal(); });
@@ -101,5 +113,5 @@
 
   // Soft reveal for a few key blocks
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  if (!still) $$('main h2,.team figure,.started-lead,.question,.portrait,.purpose>div,.rail li,.name-split p,.ratios>div,.problem-copy p,.window-copy p,.sim,.steps li,.huge,.wavemap figure,.bento figure,.protos li,.hardest,.numbers>div,.helps dl>div,.reach-card,.papers li,.grid button,.awards li,.flow>ol>li,.price li,.more a,.innov table,.brandgrid>div,.foot-line').forEach(e => { const i = [...e.parentNode.children].filter(c => c.tagName === e.tagName).indexOf(e); e.style.setProperty('--d', Math.min(i, 5) * .09 + 's'); e.classList.add('rv'); io.observe(e); });
+  if (!still) $$('main h2,.team figure,.started-lead,.question,.portrait,.purpose>div,.rail li,.name-split p,.ratios>div,.problem-copy p,.window-copy p,.sim,.steps li,.huge,.wavemap figure,.bento figure,.protos li,.hardest,.numbers>div,.helps dl>div,.testi li,.reach-card,.papers li,.grid button,.awards li,.flow>ol>li,.price li,.more a,.innov table,.brandgrid>div,.foot-line').forEach(e => { const i = [...e.parentNode.children].filter(c => c.tagName === e.tagName).indexOf(e); e.style.setProperty('--d', Math.min(i, 5) * .09 + 's'); e.classList.add('rv'); io.observe(e); });
 })();
