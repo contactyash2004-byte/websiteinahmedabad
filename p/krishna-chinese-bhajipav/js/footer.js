@@ -14,8 +14,8 @@ document.getElementById('contact').innerHTML=
  '<div class="fvi"><h3 data-t="ft_visit"></h3><p class="fr">'+ln('<path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>')+'<span><span data-t="address"></span><a href="'+C.mapUrl+'" target="_blank" rel="noopener" data-t="gmap"></a></span></p>'+
   '<p class="fr">'+ln('<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>')+'<span><span data-t="daily"></span><b>'+h12(C.openHour)+' – '+h12(C.closeHour)+'</b></span></p></div>'+
  '<nav class="fli" aria-label="Footer"><h3 data-t="ft_links"></h3><a href="'+H+'#menu" data-t="nav_menu"></a><a href="'+H+'#offers" data-t="nav_offers"></a><a href="best-food-services" data-t="nav_cater"></a><a href="'+H+'#about" data-t="nav_about"></a></nav>'+
- '<div class="fso"><h3 data-t="ft_soc"></h3><div class="sos">'+so('fb',C.facebook,ic('facebook'),'Facebook')+so('ig',C.instagram,ic('instagram'),'Instagram')+'</div>'+
-  '<h3 data-t="ft_app"></h3><div class="sos s3">'+so('zo',C.zomatoUrl,ic('zomato'),'Zomato')+so('sw',C.swiggyUrl,ic('swiggy'),'Swiggy')+so('ow',ios?C.ownlyIos:C.ownlyUrl,'<img src="img/ui/ownly.webp" alt="" width="128" height="128" loading="lazy">','Ownly')+'</div></div>'+
+ '<div class="fso"><div><h3 data-t="ft_soc"></h3><div class="sos">'+so('fb',C.facebook,ic('facebook'),'Facebook')+so('ig',C.instagram,ic('instagram'),'Instagram')+'</div></div>'+
+  '<div><h3 data-t="ft_app"></h3><div class="sos s3">'+so('zo',C.zomatoUrl,ic('zomato'),'Zomato')+so('sw',C.swiggyUrl,ic('swiggy'),'Swiggy')+so('ow',ios?C.ownlyIos:C.ownlyUrl,'<img src="img/ui/ownly.webp" alt="" width="128" height="128" loading="lazy">','Ownly')+'</div></div></div>'+
 '</div>'+
 '<div class="fend"><p>© '+new Date().getFullYear()+' Krishna Products · <span data-t="area"></span></p></div>';
 document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ic(e.dataset.ic)});

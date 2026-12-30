@@ -452,3 +452,27 @@ footer h3{font-size:19px;margin-bottom:14px}.fin .fbr{gap:16px;align-items:cente
 /* footer edge: the yellow of the sign comes back as a wave below the last line, where there is no text */
 footer::after{inset:auto 0 0;height:clamp(64px,7vw,116px);z-index:0;animation:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23F25C05' d='M0 40C200-10 420 0 690 44s500 36 750-20v96H0Z'/%3E%3Cpath fill='%23FF9500' d='M0 78C240 20 470 40 740 74s470 20 700-26v72H0Z'/%3E%3Cpath fill='%23FFCB1F' d='M0 100C280 62 540 78 800 100s430 8 640-22v42H0Z'/%3E%3C/svg%3E") 50% 100%/100% 100% no-repeat}.fend{font-weight:600;padding-bottom:calc(clamp(64px,7vw,116px) + 22px)}
 @media(max-width:699px){footer::after{height:78px;background-size:170% 100%}.fend{padding-bottom:98px}}
+/* ===== footer, 30 Dec night: big name beside the logo on phones; calm two-row layout with rolling waves on computers ===== */
+.fso>div+div{margin-top:22px}
+@media(max-width:699px){.fin .fbr h3{max-width:none;font-size:clamp(20px,calc((100vw - 160px)/7.35),38px);line-height:1.14}}
+@media(min-width:700px) and (max-width:1139px){.fin .fbr h3{max-width:none;font-size:27px}}
+@keyframes froll{to{transform:translateX(-50%)}}
+@media(min-width:1140px){
+footer{background:linear-gradient(180deg,#B90E17,#D31C1B 58%,#E2371A)}body footer,body:not(.empty) footer{padding-bottom:0}
+.fin{grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:32px;padding-block:52px 44px}.fin>*,.fin>:first-child,.fin>:last-child{padding:0;border:0}
+.fin .fbr{grid-column:1/-1;flex-wrap:nowrap;align-items:center;gap:30px;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.28)}.fin .fbr img{width:128px}
+.fin .fbr h3{flex:1;max-width:none;font-size:clamp(38px,3.3vw,58px);line-height:1.1;font-stretch:90%;text-wrap:balance;max-width:11em}
+.fin .fbt{flex:none;display:flex;gap:14px;margin:0 0 0 auto}.fin .fbt .btn{min-height:60px;padding:0 26px;font-size:20px}
+.fso{display:contents}.fso>div+div{margin:0}footer .fin h3:not(.fbr h3){font-size:22px;margin:0 0 12px}
+.fin .fr{align-items:flex-start;font-size:18px}.fin .fr svg{width:40px;height:40px;padding:8px;margin-top:2px}.fin .fvi .fr+.fr{margin-top:18px!important}
+.fin .fli{display:block}.fin .fli a,.fin .so,.fin .s3 .so{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:0;margin:0;border-radius:0;background:none;box-shadow:none;color:#fff;font-size:18px;text-align:left}
+.fin .fli a::after{margin:-3px 0 0}.fin .sos,.fin .s3{display:block}.fin .so b{font-size:18px;color:#fff;padding-top:3px}.fin .so:hover{transform:none}.fin .so:hover b{color:#FFE75E}.fin .so i,.fin .so i img{width:34px;height:34px}.fin .so i{border-radius:9px}.fin .so i svg{width:21px;height:21px}.fin .zo i svg{width:29px;height:29px}.fin .sos:not(.s3) .so{padding:0;gap:12px;font-size:18px}.fin .sos:not(.s3) .so b{font-size:18px}
+.fend{position:relative;border:0;text-align:center;padding-block:6px 214px}.fend p{position:relative;z-index:1}
+.fin::before,.fend::before,.fend::after,footer::after{content:"";position:absolute;inset:auto auto 0 0;width:200%;z-index:0;pointer-events:none;background-size:50% 100%;background-repeat:repeat-x;animation:froll 26s linear infinite}
+.fin::before{bottom:-236px;height:196px;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23EE5215' d='M0 50C240 -10 480 -10 720 50S1200 110 1440 50V121H0Z'/%3E%3C/svg%3E");animation-duration:34s;animation-direction:reverse}
+.fend::before{height:150px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23F76B08' d='M0 48C240 -10 480 -10 720 48S1200 106 1440 48V121H0Z'/%3E%3C/svg%3E");animation-duration:22s}
+.fend::after{height:112px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FF9500' d='M0 48C240 -8 480 -8 720 48S1200 104 1440 48V121H0Z'/%3E%3C/svg%3E");animation-duration:16s;animation-direction:reverse}
+footer::after{height:74px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFCB1F' d='M0 52C240 -2 480 -2 720 52S1200 106 1440 52V121H0Z'/%3E%3C/svg%3E");background-position:0 0;animation-duration:12s}
+}
+@media(min-width:1400px){footer .fin h3:not(.fbr h3){font-size:25px}.fin .fr,.fin .fli a,.fin .so b,.fin .sos:not(.s3) .so b{font-size:21px}.fin .fr b{font-size:22px}.fin .fli a,.fin .so,.fin .s3 .so{min-height:52px}.fin .so i,.fin .so i img{width:38px;height:38px}.fin .fbr img{width:150px}.fin .fbt .btn{min-height:66px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){.fin::before,.fend::before,.fend::after,footer::after{animation:none}}
