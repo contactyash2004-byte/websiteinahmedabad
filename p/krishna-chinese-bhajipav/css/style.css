@@ -420,7 +420,7 @@ body:not(.cpage) .brand{min-width:0}body:not(.cpage) .brand b{font-size:29px;lin
 @media(min-width:600px){body:not(.cpage) .brand small{font-size:19px;font-stretch:90%}body:not(.cpage) .brand b{font-size:33px}}
 @media(min-width:900px) and (max-width:1139px){body:not(.cpage) .brand small{font-size:18px;font-stretch:80%}body:not(.cpage) .brand b{font-size:29px}.top nav a{padding-inline:7px}}
 @media(min-width:1140px){body:not(.cpage) .brand small{font-size:20px}body:not(.cpage) .brand b{font-size:35px}}
-#searchform{position:relative}#mic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#F0232B,#C9101A);color:#fff;margin-right:-7px;box-shadow:0 4px 10px -4px rgba(160,0,10,.7)}#mic svg{width:22px;height:22px}
+@media(max-width:1139px){#searchform{position:relative}}#mic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#F0232B,#C9101A);color:#fff;margin-right:-7px;box-shadow:0 4px 10px -4px rgba(160,0,10,.7)}#mic svg{width:22px;height:22px}
 #mic.on{animation:mic 1.1s ease-out infinite}@keyframes mic{0%{box-shadow:0 0 0 0 rgba(217,18,27,.6)}100%{box-shadow:0 0 0 14px rgba(217,18,27,0)}}
 #say{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;margin:0;padding:12px 16px 9px;border-radius:14px;background:var(--k);color:#fff;font-weight:600;font-size:16px;line-height:1.35;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}#say[hidden]{display:none}
 #lines .exs{display:grid;grid-template-columns:1fr 1fr}#lines .exs small{grid-column:1/-1}#lines .ex{justify-content:space-between;min-width:0;padding-left:9px}#lines .ex .ct{flex:none}#lines .ex i{min-width:0}#lines .ex em{display:block;font-style:normal;font-weight:700}
@@ -440,3 +440,6 @@ footer::after{background:radial-gradient(32% 46% at 94% 92%,rgba(255,122,0,.6),t
 @media(min-width:1140px){.fin{align-items:stretch}.fin .fvi,.fin .fso{display:flex;flex-direction:column}.fin .fvi .fr{flex:1;align-items:center;margin:0!important;padding:14px;border-radius:18px;background:rgba(255,255,255,.1)}.fin .fvi .fr+.fr{margin-top:10px!important}.fin .fli{align-content:stretch;grid-template-rows:auto repeat(4,1fr)}.fin .fli a{display:flex;align-items:center}.fin .fso .sos{flex:1}}
 @media(min-width:1140px){.fin .s3 .so{justify-content:center}.fin .so i,.fin .so i img{width:54px;height:54px}.fin .so i svg{width:32px;height:32px}.fin .zo i svg{width:46px;height:46px}.fin .fvi .fr{gap:10px;padding:12px}.fin .fvi .fr a{white-space:nowrap;font-size:16px}}
 @media(min-width:1140px) and (max-width:1399px){.fin .fbr h3{font-size:22px;max-width:none}}@media(min-width:700px) and (max-width:819px),(min-width:1140px) and (max-width:1399px){.fin .sos .so{flex-direction:column;justify-content:center;gap:6px;text-align:center}}
+
+/* Since 2008 is never black: white on a red tag, like the hero */
+.s08{display:table;margin:0 0 14px;padding:.36em .6em .2em;border-radius:12px;background:linear-gradient(160deg,#F2363B,#B50A12);color:#fff;font-size:clamp(20px,2vw,30px);line-height:1;transform:rotate(-2deg);box-shadow:0 8px 16px -6px rgba(150,10,16,.6)}
