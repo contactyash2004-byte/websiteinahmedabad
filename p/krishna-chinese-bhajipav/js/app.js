@@ -144,7 +144,7 @@ $('#order').addEventListener('submit',function(e){
   /* the message: one block per dish, then free items, total, customer. The link opens the same order as a clean page */
   var note=TRACK.line(f.note.value),time=ORDERCODE.clock(f.time.value),K=order().filter(function(k){return k.split('|').length===2});
   var exs=function(k){return isAdd(k)?[]:extras(k).filter(function(x){return S.cart[x]})};
-  var pg=new URL('order.html',location.href.split(/[?#]/)[0]).href+'#'+ORDERCODE.make({id:id,parcel:del,note:!!note,total:o.total,time:f.time.value,soup:g.soup,chaas:g.chaas,rows:K.map(function(k){var a=k.split('|');return {id:a[0],v:a[1],q:S.cart[k],ex:exs(k).map(function(x){return [x.split('|')[0],S.cart[x]]})}})});
+  var pg=new URL('order.html',location.href.split(/[?#]/)[0]).href+'#'+ORDERCODE.make({id:id,lang:lang,parcel:del,note:!!note,total:o.total,time:f.time.value,soup:g.soup,chaas:g.chaas,rows:K.map(function(k){var a=k.split('|');return {id:a[0],v:a[1],q:S.cart[k],ex:exs(k).map(function(x){return [x.split('|')[0],S.cart[x]]})}})});
   var L=['*NEW ORDER*  #'+id,(del?'*PORTER / RAPIDO PARCEL* (customer will book)':'*TAKEAWAY*')+(time?'  |  *'+time+'*':'')];
   if(note)L.push('','*NOTE:* '+note);
   L.push('','*ITEMS*','----------------------------');

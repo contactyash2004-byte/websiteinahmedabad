@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Order details | Krishna Chinese Bhajipav &amp; Punjabi</title>
 <meta name="robots" content="noindex,nofollow"><meta name="description" content="Dishes and total of one order.">
-<link rel="icon" href="img/ui/icon-96.png"><link rel="stylesheet" href="css/style.css?v=1340">
+<link rel="icon" href="img/ui/icon-96.png"><link rel="stylesheet" href="css/style.css?v=1350">
 <style>
 body{background:#F3F2F0;color:#1C1B1A}main .c{text-align:left}main .er{text-align:center}header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 #DDD9D2}header>div,main{max-width:560px;margin:0 auto}
 header>div{display:flex;align-items:center;gap:12px;padding:10px 16px}header img{width:46px;height:auto}header span{flex:1;min-width:0}header h1{font-size:23px!important;line-height:1.1;font-weight:800;max-width:none!important;margin:0}header small{display:block;font-size:14px;color:#6A655E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -13,29 +13,40 @@ main{padding:14px 14px 40px}.c{background:#fff;border-radius:18px;padding:16px}h
 .nt{margin-top:13px;padding:12px 13px 9px;border-radius:12px;background:#FFF1C2;font-weight:600;font-size:16px;line-height:1.35}
 .it{padding:15px 0;border-top:1px solid #E7E3DC;display:grid;grid-template-columns:24px 1fr auto;gap:0 11px}.it:first-child{border:0;padding-top:0}.it:last-child{padding-bottom:0}
 .vg{width:22px;height:22px;border:2px solid #1E7B34;border-radius:5px;display:grid;place-items:center;margin-top:1px}.vg::after{content:"";width:10px;height:10px;border-radius:50%;background:#1E7B34}
-.it h3{font-size:19px;font-weight:700;line-height:1.3}.it h3+p{font-size:15.5px;color:#6A655E;line-height:1.3}.it>em{font-style:normal;font-size:18px;font-weight:600}.sz{font-size:17px;font-weight:700;margin-top:5px}
+.it h3{font-size:19px;font-weight:700;line-height:1.3}.it h3+p:not(.sz){font-size:15.5px;color:#6A655E;line-height:1.3}.it>em{font-style:normal;font-size:18px;font-weight:600}.sz{font-size:17px;font-weight:700;margin-top:5px}
 .x{grid-column:2/4;display:flex;justify-content:space-between;gap:10px;margin-top:9px;padding:10px 12px 7px;border-radius:11px;background:#F3F2F0;font-size:16.5px;font-weight:600;line-height:1.3}.x+.x{margin-top:6px}
 .fr{color:#1E7B34;font-weight:700}.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:25px;font-weight:800}.sm{font-size:15px;color:#6A655E;margin-top:12px;line-height:1.4}.er{text-align:center;padding:34px 20px;font-size:18px}
+h1 span,h2 span,.tot span span{font-size:.82em;font-weight:600;color:#6A655E;margin-left:5px}h1 span,h2 span,.tot span span,header h1 span{display:inline!important}.tg b span{font-weight:600;margin-left:4px;opacity:.95}.sz span{font-weight:500;color:#6A655E;margin-left:4px}.x small{display:block;font-size:14.5px;font-weight:500;color:#6A655E}.id span span{font-size:1em}
 @media print{@page{margin:6mm}body{background:#fff}header{position:static}#print,.sm{display:none}.c{padding:8px 0;border-radius:0}main{padding:0}.it{break-inside:avoid}.tg b{color:#000;background:none!important;border:2px solid #000}.x{background:none;border:1px solid #999}}
 </style></head>
 <body>
-<header><div><img src="img/ui/logo-s.webp" alt="" width="540" height="590"><span><h1>Order details</h1><small id="sub">Krishna Chinese Bhajipav &amp; Punjabi</small></span>
+<header><div><img src="img/ui/logo-s.webp" alt="" width="540" height="590"><span><h1 id="ti">Order details</h1><small id="sub">Krishna Chinese Bhajipav &amp; Punjabi</small></span>
 <button id="print" aria-label="Print this order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9.500A1.500 1.500 0 0 1 5.500 8h13A1.500 1.500 0 0 1 20 9.500V17h-3M7 14h10v7H7Z"/></svg></button></div></header>
 <main id="o"></main>
-<script src="js/config.js?v=1340"></script><script src="js/menu.js?v=1340"></script><script src="js/ordercode.js?v=1340"></script>
+<script src="js/config.js?v=1350"></script><script src="js/menu.js?v=1350"></script><script src="js/i18n.js?v=1350"></script><script src="js/ordercode.js?v=1350"></script>
 <script>
 (function(){
+/* Every line is in English for the kitchen, with the customer's language next to it: Gujarati, Hindi, or English alone */
+var W={
+ title:['Order details','ઓર્ડરની વિગત','ऑर्डर की जानकारी'],take:['TAKEAWAY','ટેકઅવે','टेकअवे'],parcel:['PORTER / RAPIDO PARCEL','પાર્સલ','पार्सल'],veg:['VEG ONLY','શાકાહારી','शाकाहारी'],
+ need:['Needed at','સમય','समय'],items:['Item details','વાનગીઓ','डिश'],free:['Free with this order','ઓર્ડર સાથે ફ્રી','ऑर्डर के साथ फ्री'],FREE:['FREE','ફ્રી','फ्री'],bill:['Bill','બિલ','बिल'],total:['Total','કુલ','कुल'],
+ soup:['Chinese Soup (free trial)','ચાઈનીઝ સૂપ (ફ્રી ટ્રાયલ)','चाइनीज़ सूप (फ्री ट्रायल)'],chaas:['Masala Chaas','માખણિયા મસાલા છાશ','मखनिया मसाला छाछ'],
+ note:['This customer wrote a note. Read it in the WhatsApp message.','ગ્રાહકની સૂચના WhatsApp મેસેજમાં વાંચો.','ग्राहक की सूचना WhatsApp मैसेज में पढ़ें।'],
+ bad:['Some dishes could not be shown. Please check the WhatsApp message.','કેટલીક વાનગી દેખાતી નથી. WhatsApp મેસેજ જુઓ.','कुछ डिश नहीं दिख रही हैं। WhatsApp मैसेज देखें।'],
+ who:['Customer name, mobile and address are in the WhatsApp message.','ગ્રાહકનું નામ, મોબાઈલ અને સરનામું WhatsApp મેસેજમાં છે.','ग्राहक का नाम, मोबाइल और पता WhatsApp मैसेज में है।']};
 function show(){
-var o=ORDERCODE.read(location.hash),m=document.getElementById('o'),rs=function(n){return '₹'+n};
+var o=ORDERCODE.read(location.hash),m=document.getElementById('o'),rs=function(n){return '₹'+n},L=o?o.lang:'en',ix={en:0,gu:1,hi:2}[L];
+var lo=function(s,tag){return ix&&s?'<'+tag+' lang="'+L+'">'+s+'</'+tag+'>':''},two=function(k){return W[k][0]+(ix?' <span lang="'+L+'">'+W[k][ix]+'</span>':'')},line=function(k){return W[k][0]+(ix?'<br><span lang="'+L+'">'+W[k][ix]+'</span>':'')};
+var name=function(r){return L==='hi'?window.HI[r.id]:r.gu},size=function(s){return s+(ix&&I18N[s]?' <span lang="'+L+'">'+I18N[s][ix-1]+'</span>':'')};
 if(!o||!o.rows.length){m.innerHTML='<div class="c er"><b>This order link is not complete.</b><br>Please read the order in the WhatsApp message.</div>';return}
 var sum=0,n=0,dt=o.id.slice(1,3)+' '+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[o.id.slice(3,5)-1]||'');
-document.getElementById('sub').textContent='ID: '+o.id+', Krishna Chinese Bhajipav & Punjabi';document.title='Order '+o.id;
-var li=o.rows.map(function(r){sum+=r.price;n+=r.q;return '<div class="it"><i class="vg"></i><div><h3>'+r.q+' x '+r.en+'</h3><p lang="gu">'+r.gu+'</p>'+(r.size?'<p class="sz">'+r.size+'</p>':'')+'</div><em>'+rs(r.price)+'</em>'+r.ex.map(function(e){sum+=e.price;return '<div class="x"><span>+ '+e.q+' x '+e.en+'</span><span>'+rs(e.price)+'</span></div>'}).join('')+'</div>'}).join('');
-var fr=[[o.soup,'Chinese Soup (free trial)','ચાઈનીઝ સૂપ'],[o.chaas,'Masala Chaas','માખણિયા મસાલા છાશ']].filter(function(x){return x[0]}).map(function(x){return '<div class="it"><i class="vg"></i><div><h3>'+x[0]+' x '+x[1]+'</h3><p lang="gu">'+x[2]+'</p></div><em class="fr">FREE</em></div>'}).join('');
-m.innerHTML='<div class="c"><div class="tg"><b class="r">'+(o.parcel?'PORTER / RAPIDO PARCEL':'TAKEAWAY')+'</b><b>VEG ONLY</b></div><div class="id"><div>ID: '+o.id+'</div><span>'+dt+(o.time?'<br>Needed at '+o.time:'')+'</span></div>'+
-(o.note?'<p class="nt">This customer wrote a note. Read it in the WhatsApp message. / <span lang="gu">ગ્રાહકની સૂચના WhatsApp મેસેજમાં વાંચો.</span></p>':'')+(o.bad?'<p class="nt">Some dishes could not be shown. Please check the WhatsApp message.</p>':'')+'</div>'+
-'<h2>Item details ('+n+')</h2><div class="c">'+li+'</div>'+(fr?'<h2>Free with this order</h2><div class="c">'+fr+'</div>':'')+
-'<h2>Bill</h2><div class="c"><div class="tot"><span>Total</span><span>'+rs(o.total)+'</span></div>'+(sum!==o.total&&!o.bad?'<p class="nt">Menu prices have changed since this order. At today\'s prices it is '+rs(sum)+'.</p>':'')+'<p class="sm">Customer name, mobile and address are in the WhatsApp message.</p></div>';
+document.getElementById('ti').innerHTML=two('title');document.getElementById('sub').textContent='ID: '+o.id+', Krishna Chinese Bhajipav & Punjabi';document.title='Order '+o.id;
+var li=o.rows.map(function(r){sum+=r.price;n+=r.q;return '<div class="it"><i class="vg"></i><div><h3>'+r.q+' x '+r.en+'</h3>'+lo(name(r),'p')+(r.size?'<p class="sz">'+size(r.size)+'</p>':'')+'</div><em>'+rs(r.price)+'</em>'+r.ex.map(function(e){sum+=e.price;return '<div class="x"><span>+ '+e.q+' x '+e.en+lo(name(e),'small')+'</span><span>'+rs(e.price)+'</span></div>'}).join('')+'</div>'}).join('');
+var fr=['soup','chaas'].filter(function(k){return o[k]}).map(function(k){return '<div class="it"><i class="vg"></i><div><h3>'+o[k]+' x '+W[k][0]+'</h3>'+lo(W[k][ix],'p')+'</div><em class="fr">'+two('FREE')+'</em></div>'}).join('');
+m.innerHTML='<div class="c"><div class="tg"><b class="r">'+two(o.parcel?'parcel':'take')+'</b><b>'+two('veg')+'</b></div><div class="id"><div>ID: '+o.id+'</div><span>'+dt+(o.time?'<br>'+two('need')+' '+o.time:'')+'</span></div>'+
+(o.note?'<p class="nt">'+line('note')+'</p>':'')+(o.bad?'<p class="nt">'+line('bad')+'</p>':'')+'</div>'+
+'<h2>'+two('items')+' ('+n+')</h2><div class="c">'+li+'</div>'+(fr?'<h2>'+two('free')+'</h2><div class="c">'+fr+'</div>':'')+
+'<h2>'+two('bill')+'</h2><div class="c"><div class="tot"><span>'+two('total')+'</span><span>'+rs(o.total)+'</span></div>'+(sum!==o.total&&!o.bad?'<p class="nt">Menu prices have changed since this order. At today\'s prices it is '+rs(sum)+'.</p>':'')+'<p class="sm">'+line('who')+'</p></div>';
 }
 show();addEventListener('hashchange',show);document.getElementById('print').onclick=function(){print()};
 })();
