@@ -477,21 +477,18 @@ footer::after{z-index:0;height:112px;background:url("data:image/svg+xml,%3Csvg x
 @media(min-width:1400px){footer .fin h3:not(.fbr h3){font-size:25px}.fin .fr,.fin .fli a,.fin .so b,.fin .sos:not(.s3) .so b{font-size:21px}.fin .fr b{font-size:23px}.fin .fr svg{width:54px;height:54px}.fin .so i,.fin .so i img{width:48px;height:48px}.fin .so i svg{width:30px;height:30px}.fin .zo i svg{width:41px;height:41px}.fin .fbr img{width:150px}.fin .fbt .btn{min-height:66px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.fin::before,.fend::before,.fend::after,footer::after{animation:none}}
 @media(max-width:1139px){body:not(.empty) .fin::before{bottom:-290px}}
-/* ===== footer, 30 Dec late: light yellow top on computers, three level columns, white words on the green button ===== */
+/* ===== footer final (30 Dec, option 1): one continuous red with rolling waves, three level columns, white words on the green button ===== */
 footer .wa{background:linear-gradient(180deg,#1DA851,#0B7F3A);color:#fff}
 @media(min-width:1140px){
-footer{--lg:138px;background:linear-gradient(180deg,#FFF6D2,#FFEDA6 260px)}
-.fin{padding-block:34px 30px;align-items:stretch}
-.fin .fbr{border:0;padding:0;margin-bottom:134px}.fin .fbr h3,footer .fin .fbr h3{color:#C8101A}
-footer .fin .btn.yel{background:linear-gradient(180deg,#EE2A2F,#C40C15);color:#fff}
-.fin::before{top:calc(34px + var(--lg) + 12px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23FFB31A' d='M0 40C240 -8 480 -8 720 40S1200 88 1440 40V101H0Z'/%3E%3Cpath fill='%23C4131A' d='M0 54C240 6 480 6 720 54S1200 102 1440 54V101H0Z'/%3E%3C/svg%3E") 0 0/50% 100px repeat-x,linear-gradient(#C4131A,#C9181A) 0 99px/100% calc(100% - 99px) no-repeat}
-.fend::before{height:344px}.fend::after{height:222px}
-.fin .fvi,.fin .fli,.fso>div+div,.fin .fso{display:flex;flex-direction:column}
-.fin .fli a{flex:1;padding:6px 0 3px}.fin .fli h3:not(.fbr h3){margin-bottom:6px}
-.fin .fvi{justify-content:flex-start}.fin .fvi .fr{flex:1}.fin .fvi .fr+.fr{margin-top:0!important}
+footer{background:#E2252B}
+.fin::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath fill='%23CF1820' d='M0 75C240 -18 480 -18 720 75S1200 168 1440 75V151H0Z'/%3E%3C/svg%3E") 0 0/50% 150px repeat-x,linear-gradient(#CF1820,#D01A1E) 0 149px/100% calc(100% - 149px) no-repeat}
+.fend::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath fill='%23DC2C1C' d='M0 75C240 -18 480 -18 720 75S1200 168 1440 75V151H0Z'/%3E%3C/svg%3E") 0 0/50% 150px repeat-x,linear-gradient(#DC2C1C,#E03319) 0 149px/100% calc(100% - 149px) no-repeat}
+.fend::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23E94A14' d='M0 60C240 -14.400000000000006 480 -14.400000000000006 720 60S1200 134.4 1440 60V121H0Z'/%3E%3C/svg%3E") 0 0/50% 120px repeat-x,linear-gradient(#E94A14,#F05A10) 0 119px/100% calc(100% - 119px) no-repeat}
+.fin{align-items:stretch;padding-block:44px 34px}.fin .fvi,.fin .fli,.fso>div+div,.fin .fso{display:flex;flex-direction:column}
+.fin .fli a{flex:1;padding:6px 0 3px}.fin .fli h3:not(.fbr h3){margin-bottom:6px}.fin .fvi .fr{flex:1}.fin .fvi .fr+.fr{margin-top:0!important}
 .fin .fso{justify-content:space-between;gap:20px}.fso>div+div{margin:0}
 .fin .so,.fin .s3 .so,.fin .sos:not(.s3) .so{flex-direction:row;justify-content:flex-start;text-align:left;min-height:62px;padding:8px 14px;gap:12px}
 }
-@media(min-width:1400px){footer{--lg:162px}.fin .so,.fin .s3 .so,.fin .sos:not(.s3) .so{min-height:70px}}
+@media(min-width:1400px){.fin .so,.fin .s3 .so,.fin .sos:not(.s3) .so{min-height:70px}}
 @media(min-width:1140px) and (max-width:1599px){.fin .s3 .so{padding-inline:9px;gap:8px}.fin .s3 .so i,.fin .s3 .so i img{width:36px;height:36px}.fin .s3 .zo i svg{width:31px;height:31px}.fin .s3 .so i svg{flex:none}.fin .s3 .so b{font-size:17px}}
 @media(min-width:1140px) and (max-width:1399px){.fin{column-gap:46px;grid-template-columns:1.05fr .85fr 1.5fr}.fin .s3 .so{padding-inline:8px;gap:7px}.fin .s3 .so i,.fin .s3 .so i img{width:32px;height:32px}.fin .s3 .zo i svg{width:27px;height:27px}.fin .s3 .so b{font-size:15.5px}}
