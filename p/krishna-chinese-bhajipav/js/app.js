@@ -141,13 +141,20 @@ $('#order').addEventListener('submit',function(e){
   if(f.addr.value.trim().length<5)return err(t('er_addr'),f.addr);
   if(f.mail.value.trim()&&!f.mail.checkValidity())return err(t('er_mail'),f.mail);
   var id=TRACK.id('K');
-  var L=['*નવો ઓર્ડર / New order* #'+id,del?'*Porter / Rapido Parcel*\nપાર્સલ હું બુક કરીશ / I will book the parcel':'*ટેકઅવે / Takeaway*',''];
-  var no=0;order().forEach(function(k){var a=k.split('|'),it=ITEMS[a[0]];L.push((a[2]?'   + ':(++no)+'. ')+it.en+(it.cat.v[a[1]]?' ('+it.cat.v[a[1]]+')':'')+' x '+S.cart[k]+' = '+rs(it.p[a[1]]*S.cart[k]))});
-  if(g.soup||g.chaas)L.push('');if(g.soup)L.push(g.soup+' x ચાઈનીઝ સૂપ ફ્રી ટ્રાયલ / Chinese Soup Free Trial');if(g.chaas)L.push('ફ્રી / FREE: '+g.chaas+' x માખણિયા મસાલા છાશ / Masala Chaas');
-  L.push('','Items: '+rs(o.sub));L.push('*Total: '+rs(o.total)+'*','','નામ / Name: '+f.name.value.trim(),'મોબાઈલ / Mobile: '+md,'સરનામું / Address: '+TRACK.line(f.addr.value));
-  if(f.mail.value.trim())L.push('Email: '+f.mail.value.trim());
-  if(f.time.value)L.push('સમય / Time: '+f.time.value);
-  if(f.note.value.trim())L.push('સૂચના / Note: '+f.note.value.trim());
+  /* the message: one block per dish, then free items, total, customer. The link opens the same order as a clean page */
+  var note=TRACK.line(f.note.value),time=ORDERCODE.clock(f.time.value),K=order().filter(function(k){return k.split('|').length===2});
+  var exs=function(k){return isAdd(k)?[]:extras(k).filter(function(x){return S.cart[x]})};
+  var pg=new URL('order.html',location.href.split(/[?#]/)[0]).href+'#'+ORDERCODE.make({id:id,parcel:del,note:!!note,total:o.total,time:f.time.value,soup:g.soup,chaas:g.chaas,rows:K.map(function(k){var a=k.split('|');return {id:a[0],v:a[1],q:S.cart[k],ex:exs(k).map(function(x){return [x.split('|')[0],S.cart[x]]})}})});
+  var L=['*NEW ORDER*  #'+id,(del?'*PORTER / RAPIDO PARCEL* (customer will book)':'*TAKEAWAY*')+(time?'  |  *'+time+'*':'')];
+  if(note)L.push('','*NOTE:* '+note);
+  L.push('','*ITEMS*','----------------------------');
+  K.forEach(function(k){var a=k.split('|'),it=ITEMS[a[0]],sz=it.cat.v[a[1]];
+    L.push('*'+S.cart[k]+' x '+it.en+'*',(sz?sz+'  |  ':'')+rs(it.p[a[1]]*S.cart[k]));
+    exs(k).forEach(function(x){var y=ITEMS[x.split('|')[0]];L.push('    + '+S.cart[x]+' x '+y.en+'  |  '+rs(y.p[0]*S.cart[x]))});L.push('')});
+  if(g.soup||g.chaas){L.push('*FREE*');if(g.soup)L.push(g.soup+' x Chinese Soup (free trial)');if(g.chaas)L.push(g.chaas+' x Masala Chaas')}else L.pop();
+  L.push('----------------------------','*TOTAL: '+rs(o.total)+'*','','*CUSTOMER*',f.name.value.trim(),'+91 '+md,TRACK.line(f.addr.value));
+  if(f.mail.value.trim())L.push(f.mail.value.trim());
+  L.push('','*Open / print order:*',pg);
   TRACK.send({type:'Order',id:id,name:f.name.value,mobile:md,address:f.addr.value,email:f.mail.value,how:del?'Home delivery (Porter / Rapido)':'Takeaway',when:f.time.value,
     items:order().map(function(k){var a=k.split('|'),it=ITEMS[a[0]];return (a[2]?'  + ':'')+it.en+(it.cat.v[a[1]]?' ('+it.cat.v[a[1]]+')':'')+' x '+S.cart[k]}).concat(g.soup?[g.soup+' x Chinese Soup Free Trial']:[],g.chaas?[g.chaas+' x Masala Chaas (free)']:[]).join('\n'),
     total:o.total,note:f.note.value,source:f.src.value});
