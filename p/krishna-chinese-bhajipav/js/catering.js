@@ -35,10 +35,10 @@ $('#wipe').onclick=function(){P={};picks()};
 /* search in all three languages */
 function norm(s){return s.toLowerCase().replace(/[़ंँંઁ]/g,'').replace(/[ीી]/g,function(c){return c==='ी'?'ि':'િ'}).replace(/[ूૂ]/g,function(c){return c==='ू'?'ु':'ુ'}).replace(/ઊ/g,'ઉ').replace(/chh/g,'ch').replace(/aa/g,'a').replace(/ee/g,'i').replace(/oo/g,'u').replace(/w/g,'v').replace(/\s+/g,' ').trim()}
 Object.keys(ALL).forEach(function(k){var a=ALL[k];a.i=norm(a.x.join(' ')+' '+a.c.n.join(' '))});
-var q=$('#q');
+var q=$('#q'),hits=0;window.FOUND=function(){return hits};
 function search(){
   var w=norm(q.value).split(' ').filter(Boolean),n=0;document.body.classList.toggle('searching',!!w.length);
-  $$('.ci').forEach(function(b){var ok=w.every(function(y){return ALL[b.dataset.k].i.indexOf(y)>=0});b.hidden=!ok;if(ok)n++});
+  [0,1].forEach(function(by){if(n||by&&!w.length)return;$$('.ci').forEach(function(b){var a=ALL[b.dataset.k],ok=w.every(function(y){return by?SOUND(y,a.s||(a.s=a.i.split(' ').map(PH))):a.i.indexOf(y)>=0});b.hidden=!ok;if(ok)n++})});hits=n;
   $$('.cc').forEach(function(s){s.hidden=!$('.ci:not([hidden])',s)});
   $('#none').hidden=n>0;$('#clear').hidden=!q.value;$('#count').textContent=w.length?t('found',{n:n}):'';
 }

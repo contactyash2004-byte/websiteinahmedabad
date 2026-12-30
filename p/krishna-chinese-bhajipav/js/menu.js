@@ -151,11 +151,10 @@ window.MENU = [
 ];
 /* Add-ons in the order cart (told by client side, 30 Dec 2026). ADDON: for the whole order. EXTRA: under each dish. */
 window.ADDON = {id:'addon', gu:'એડ-ઓન', en:'Add-on', v:[''], k:'', items:[
-  ['ad-chaas','એક્સ્ટ્રા છાશ','Extra Chaas',[10],'','img/ui/chaas-sm.webp?v=2'],
+  ['ad-chaas','એક્સ્ટ્રા છાશ','Extra Chaas',[10],'','img/ui/chaas-sm.webp?v=3'],
   ['ad-manchurian','કોરા મન્ચુરિયન','Kora Manchurian',[50],'','img/menu/mn-dry.webp']]};
 window.EXTRA = {id:'extra', gu:'એક્સ્ટ્રા', en:'Extra', v:[''], k:'', items:[
   ['ad-cheese','એક્સ્ટ્રા ચીઝ','Extra Cheese',[80],'','img/ui/add-cheese.webp'],
   ['ad-butter','એક્સ્ટ્રા બટર','Extra Butter',[50],'','img/ui/add-butter.webp'],
   ['ad-spicy','એક્સ્ટ્રા સ્પાઈસી','Extra Spicy',[50],'','img/ui/add-spicy.webp'],
-  ['ad-swaminarayan','સ્વામિનારાયણ સ્પેશિયલ','Swaminarayan Special',[100],'','img/menu/bp-swaminarayan.webp'],
-  ['ad-lasan','એક્સ્ટ્રા લસણ ચટણી','Extra Lasan Chutney',[50],'','img/menu/ch-lasan.webp']]};
+  ['ad-swaminarayan','સ્પે. સ્વામિનારાયણ','Sp. Swaminarayan',[100],'','img/menu/bp-swaminarayan.webp']]};
