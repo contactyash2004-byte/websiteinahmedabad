@@ -113,6 +113,7 @@ function update(){
   $$('#list .card,#specials .card').forEach(function(c){c.classList.toggle('has',ITEMS[c.dataset.id].p.some(function(p,v){return S.cart[c.dataset.id+'|'+v]}))});
   $('#lines').innerHTML=Object.keys(S.cart).filter(function(k){return !isAdd(k)}).map(function(k){var a=k.split('|'),it=ITEMS[a[0]];return '<li><img src="img/menu/'+it.id+'.webp" alt="" width="52" height="52"><div><b>'+nm(it)+'</b><span>'+(it.cat.v[a[1]]?t(it.cat.v[a[1]]):'')+'</span><em>'+rs(it.p[a[1]]*S.cart[k])+'</em></div><span class="ct" data-k="'+k+'" data-q="'+S.cart[k]+'">'+ctrl(it,+a[1])+'</span></li>'}).join('');
   $('#adds').innerHTML=AD.items.map(function(i){var it=ITEMS[i[0]],k=it.id+'|0',q=S.cart[k]||0;return '<li'+(q?' class="has"':'')+'><img src="'+it.pic+'" alt="" width="52" height="52"><div><b>'+nm(it)+'</b><em>'+rs(it.p[0])+(q>1?' × '+q+' = '+rs(it.p[0]*q):'')+'</em></div><span class="ct" data-k="'+k+'" data-q="'+q+'">'+ctrl(it,0)+'</span></li>'}).join('');
+  $('#addsn').hidden=!AD.items.slice(2).some(function(i){return S.cart[i[0]+'|0']});
   var g=gifts(),gl=function(k,n,was){return n?'<li><img src="'+GI[k]+'" alt="" width="52" height="52"><div><b>'+n+' × '+t('g_'+k)+'</b><span>'+t('g_from')+'</span></div><em>'+(was?'<s>'+rs(was)+'</s> ':'')+t('s_free')+'</em></li>':''};
   $('#gifts').innerHTML=gl('soup',g.soup,0)+gl('chaas',g.chaas,0);$('#hint').hidden=!(o.n&&!g.chaas);
   document.body.classList.toggle('empty',!o.n);
