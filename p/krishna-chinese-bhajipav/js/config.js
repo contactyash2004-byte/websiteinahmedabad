@@ -26,7 +26,7 @@ window.CONFIG = {
     chaasSkip: ['chatni','roti','dal','bp-pav','sp-special','sp-hotsour','sp-manchow','sp-manchurian','sp-jain']   // not a plate: no free chaas
   },
 
-  menuCount: '100+',               // told by client side (30 Dec 2026); js/menu lists 83 by name
+  menuCount: '100+',               // told by client side (30 Dec 2026); js/menu lists 76 by name
   videoId: '1niP5ZPdz-njkAy74z0-Vp3JpuhFEdCRx',   // company profile video on Google Drive (link sharing on)
 
   cateringCount: '500+'            // told by client side (30 Dec 2026); js/catermenu.js lists 384 by name

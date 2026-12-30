@@ -150,7 +150,7 @@ st_soup:['ચાઈનીઝ સૂપ<br><b>ફ્રી</b> ટ્રાયલ
 
 /* Hindi names for the menu (Gujarati and English names are in js/menu.js) */
 window.HI = {
- bhajipav:'भाजीपाव',pulav:'पुलाव',masalapav:'मसाला पाव',chatni:'स्पे. चटनी',special:'कृष्णा स्पे. डिश',noodles:'नूडल्स',manchurian:'मंचूरियन',chineserice:'चाइनीज़ राइस',bhel:'चाइनीज़ भेल',starter:'स्टार्टर',soup:'सूप और चॉप्सी',biryani:'बिरयानी और राइस',dal:'दाल',roti:'रोटी और नान',
+ bhajipav:'भाजीपाव',pulav:'पुलाव',masalapav:'मसाला पाव',chatni:'स्पे. चटनी',special:'कृष्णा स्पे. डिश',noodles:'नूडल्स',manchurian:'मंचूरियन',chineserice:'चाइनीज़ राइस',bhel:'चाइनीज़ भेल',starter:'स्टार्टर',soup:'सूप और चॉप्सी',biryani:'बिरयानी और राइस',dal:'दाल',roti:'रोटी और कुलचा',
  'bp-special':'कृष्णा स्पे. भाजीपाव','bp-regular':'भाजीपाव','bp-swaminarayan':'स्वामिनारायण भाजीपाव','bp-tadka':'बॉम्बे तड़का भाजीपाव','bp-cheese':'स्पे. चीज़ भाजीपाव','bp-boil':'बॉइल भाजीपाव','bp-pav':'एक्स्ट्रा पाव',
  'pl-special':'कृष्णा स्पे. तवा पुलाव','pl-veg':'वेज. तवा पुलाव','pl-tadka':'बॉम्बे तड़का पुलाव','pl-peas':'ग्रीन पीस पुलाव','pl-paneer':'पनीर पुलाव','pl-cheese':'चीज़ पुलाव',
  'mp-special':'कृष्णा स्पे. मसाला पाव','mp-regular':'मसाला पाव','mp-bombay':'बॉम्बे मसाला पाव','mp-lasaniya':'स्पे. लसनिया पाव','mp-cheese':'चीज़ मसाला पाव',
@@ -160,9 +160,9 @@ window.HI = {
  'mn-special':'कृष्णा स्पे. मंचूरियन','mn-dry':'मंचूरियन ड्राई','mn-gravy':'मंचूरियन ग्रेवी','mn-sdry':'शेज़वान मंचूरियन ड्राई','mn-sgravy':'शेज़वान मंचूरियन ग्रेवी','mn-pdry':'पनीर मंचूरियन ड्राई','mn-pgravy':'पनीर मंचूरियन ग्रेवी',
  'rc-special':'कृष्णा स्पे. राइस','rc-fried':'फ्राइड राइस','rc-schezwan':'शेज़वान राइस','rc-paneer':'पनीर फ्राइड राइस','rc-manchurian':'मंचूरियन राइस','rc-smanchurian':'शेज़वान मंचूरियन राइस','rc-bmanchurian':'बॉम्बे मंचूरियन राइस','rc-combination':'कॉम्बिनेशन राइस','rc-triple':'ट्रिपल फ्राइड राइस','rc-ptriple':'पनीर ट्रिपल फ्राइड राइस',
  'bh-special':'कृष्णा स्पे. भेल','bh-chinese':'वेज. चाइनीज़ भेल','bh-bombay':'वेज. बॉम्बे भेल','bh-stop':'वेज. स्टॉप भेल','bh-paneer':'वेज. पनीर चाइनीज़ भेल',
- 'st-roll':'वेज. स्प्रिंग रोल','st-potato':'चिली पोटैटो','st-paneer':'पनीर चिली (ड्राई / ग्रेवी)',
+ 'st-roll':'वेज. स्प्रिंग रोल','st-potato':'चिली पोटैटो','st-pdry':'पनीर चिली ड्राई','st-pgravy':'पनीर चिली ग्रेवी',
  'sp-special':'वेज. कृष्णा स्पे. सूप','sp-hotsour':'वेज. हॉट एंड सॉर सूप','sp-manchow':'वेज. मनचाउ सूप','sp-manchurian':'वेज. मंचूरियन सूप','sp-jain':'वेज. जैन स्पे. सूप','sp-american':'अमेरिकन चॉप्सी (स्वीट)','sp-chinese':'चाइनीज़ चॉप्सी (स्पाइसी)',
  'by-special':'कृष्णा स्पे. बिरयानी','by-hyderabadi':'हैदराबादी बिरयानी','by-veg':'वेज. बिरयानी','by-jeera':'जीरा राइस','by-plain':'प्लेन राइस',
  'dl-fry':'दाल फ्राई','dl-palak':'दाल पालक','dl-tadka':'दाल तड़का','dl-double':'दाल डबल तड़का',
- 'rt-plain':'प्लेन रोटी','rt-butter':'बटर रोटी','rt-naan':'प्लेन नान','rt-bnaan':'बटर नान','rt-garlic':'गार्लिक बटर नान','rt-cheese':'चीज़ बटर नान','rt-masala':'मसाला चीज़ नान','rt-kulcha':'प्लेन कुलचा','rt-bkulcha':'बटर कुलचा'
+ 'rt-plain':'प्लेन तवा रोटी','rt-butter':'बटर तवा रोटी','rt-naan':'प्लेन नान','rt-bnaan':'बटर नान','rt-garlic':'गार्लिक बटर नान','rt-cheese':'चीज़ बटर नान','rt-masala':'मसाला चीज़ नान','rt-kulcha':'प्लेन कुलचा','rt-bkulcha':'बटर कुलचा'
 };
