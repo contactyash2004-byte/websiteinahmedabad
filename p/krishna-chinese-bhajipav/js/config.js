@@ -23,10 +23,11 @@ window.CONFIG = {
     soupPerOrder: 1,               // Chinese soup free with every order
     minOrder: 0,                   // CONFIRM: smallest order (Rs) that gets the free soup; 0 = every order
     chaasSizes: ['Oil','Butter','Single','Half','Full',''],   // one chaas with every plate (30 Dec 2026). For Full plates only: ['Full']
-    chaasSkip: ['chatni','roti','dal','bp-pav','sp-special','sp-hotsour','sp-manchow','sp-manchurian','sp-jain']   // not a plate: no free chaas
+    chaasSkip: ['chatni','roti','dal','bp-pav','sp-special','sp-hotsour','sp-manchow','sp-manchurian','sp-jain',
+      'of-khalibhaji','of-pulav','of-paneer','pv-special','thali']   // not a plate, or (thali) chaas is already in it: no free chaas
   },
 
-  menuCount: '100+',               // told by client side (30 Dec 2026); js/menu lists 76 by name
+  menuCount: '100+',               // told by client side (30 Dec 2026); js/menu lists 123 by name
   videoId: '1niP5ZPdz-njkAy74z0-Vp3JpuhFEdCRx',   // company profile video on Google Drive (link sharing on)
 
   cateringCount: '500+'            // told by client side (30 Dec 2026); js/catermenu.js lists 384 by name

@@ -1,4 +1,5 @@
 /* Menu copied from the client's menu-card photos (28 Dec 2026); prices, names and sizes updated from the client's price sheet (30 Dec 2026).
+   Punjabi sections and offers: sheet tab "Punjabi Menu" (30 Dec 2026). Its Jeera Rice and Dal Fry are the ones already in biryani and dal.
    item: [id, ગુજરાતી, English, prices, flags]   photo = img/menu/<id>.webp
    Items struck out by the client are not here: Tomato Soup, Sweet Corn Tomato Soup,
    Veg Lollipop, Veg Crispy, Hara Bhara Kabab, all Salads, and the Combo Offer page. */
@@ -31,6 +32,10 @@ window.MENU = [
   ['sd-chinese','ક્રિષ્ના સ્પે. ચાઈનીઝ ડિશ','Krishna Sp. Chinese Dish',[200],'s'],
   ['sd-jam','સ્પે. વેજ. ટ્રાફિક જામ','Sp. Veg. Traffic Jam',[250]],
   ['sd-signal','સ્પે. વેજ. ટ્રાફિક સિગ્નલ','Sp. Veg. Traffic Signal',[280]]]},
+ {id:'offer', gu:'કિલો અને કોમ્બો ઓફર', en:'Kilo & Combo Offers', v:['1 kg',''], pic:'of-combo', k:'combo kg kilo offer bhaji pav pulao chinese', items:[
+  ['of-khalibhaji','ખાલી ભાજી + 2 જમ્બો પાઉં પેકેટ ફ્રી','Plain Bhaji + 2 Jumbo Pav packets free',[280,null]],
+  ['of-pulav','પુલાવ','Pulav',[250,null]],
+  ['of-combo','ચાઈનીઝ કોમ્બો','Chinese Combo',[null,250]]]},
  {id:'noodles', gu:'નૂડલ્સ', en:'Noodles', v:['Single','Full'], pic:'nd-schezwan', k:'chinese chowmein', items:[
   ['nd-special','ક્રિષ્ના સ્પે. નૂડલ્સ','Krishna Sp. Noodles',[100,200],'s'],
   ['nd-hakka','હક્કા નૂડલ્સ','Hakka Noodles',[80,140]],
@@ -77,6 +82,56 @@ window.MENU = [
   ['sp-manchurian','વેજ. મન્ચુરિયન સૂપ','Veg. Manchurian Soup',[120]],
   ['sp-american','અમેરિકન ચોપસી (સ્વીટ)','American Chopsuey (Sweet)',[150]],
   ['sp-chinese','ચાઈનીઝ ચોપસી (સ્પાઈસી)','Chinese Chopsuey (Spicy)',[150]]]},
+ {id:'thali', gu:'પંજાબી થાળી', en:'Punjabi Thali', v:[''], pic:'th-fix', k:'thali punjabi dish', items:[
+  ['th-fix','પંજાબી ફિક્સ થાળી','Punjabi Fix Thali',[200]],
+  ['th-jumbo','પંજાબી ફિક્સ જમ્બો','Punjabi Fix Jumbo',[300]]]},
+ {id:'paneer', gu:'પનીર સબજી', en:'Paneer Sabji', v:['2 × 250 g','Half','Full'], pic:'ps-tikka', k:'punjabi sabzi shaak panir', items:[
+  ['of-paneer','ક્રિષ્ના સ્પેશિયલ પનીર સબજી','Krishna Special Paneer Sabji',[300,null,null],'s'],
+  ['ps-tikka','પનીર ટીક્કા મસાલા','Paneer Tikka Masala',[null,120,200]],
+  ['ps-kadai','પનીર કડાઈ','Paneer Kadai',[null,120,200]],
+  ['ps-hangama','પનીર હંગામા','Paneer Hangama',[null,120,200]],
+  ['ps-balti','પનીર બાલ્ટી','Paneer Balti',[null,120,200]],
+  ['ps-handi','પનીર હાંડી','Paneer Handi',[null,120,200]],
+  ['ps-dopyaza','પનીર દો પ્યાજ','Paneer Do Pyaza',[null,120,200]],
+  ['ps-methi','પનીર મેથી મસાલા','Paneer Methi Masala',[null,120,200]],
+  ['ps-chole','છોલે પનીર મસાલા','Chole Paneer Masala',[null,120,200]],
+  ['ps-palak','પાલક પનીર','Palak Paneer',[null,120,200]],
+  ['ps-matar','મટર પનીર','Matar Paneer',[null,120,200]]]},
+ {id:'paneerbharpur', gu:'પનીર ભરપૂર', en:'Paneer Bharpur', v:['Half','Full'], pic:'pb-butter', k:'punjabi sabzi sabji shaak panir', items:[
+  ['pb-bhurji','પનીર ભુરજી','Paneer Bhurji',[140,230]],
+  ['pb-lababdar','પનીર લવાબદાર','Paneer Lababdar',[140,230]],
+  ['pb-toofani','પનીર તુફાની','Paneer Toofani',[140,230]],
+  ['pb-tava','પનીર તવા મસાલા','Paneer Tava Masala',[140,230]],
+  ['pb-butter','પનીર બટર મસાલા','Paneer Butter Masala',[140,230]],
+  ['pb-harabhara','પનીર હરાભરા','Paneer Hara Bhara',[140,230]]]},
+ {id:'sppaneer', gu:'સ્પે. પનીર સબજી', en:'Sp. Paneer Sabji', v:['Half','Full'], pic:'sps-kajubutter', k:'punjabi sabzi shaak panir kaju', items:[
+  ['sps-cheesebutter','ચીઝ બટર મસાલા','Cheese Butter Masala',[160,250]],
+  ['sps-pcheesebutter','પનીર ચીઝ બટર મસાલા','Paneer Cheese Butter Masala',[160,250]],
+  ['sps-angara','પનીર અંગારા','Paneer Angara',[160,250]],
+  ['sps-shahi','શાહી પનીર','Shahi Paneer',[160,250]],
+  ['sps-kajucurry','કાજુ કરી','Kaju Curry',[160,250]],
+  ['sps-kajubutter','કાજુ બટર મસાલા','Kaju Butter Masala',[160,250]],
+  ['sps-kajupaneer','કાજુ પનીર મસાલા','Kaju Paneer Masala',[160,250]]]},
+ {id:'vegsabji', gu:'પંજાબી વેજ. સબજી', en:'Punjabi Veg. Sabji', v:['2 × 250 g','Half','Full'], pic:'pv-makhanwala', k:'sabzi shaak vegetable', items:[
+  ['pv-special','ક્રિષ્ના સ્પેશિયલ વેજ. સબજી','Krishna Special Veg. Sabji',[250,null,null],'s'],
+  ['pv-tava','વેજ. તવા મસાલા','Veg. Tava Masala',[null,110,180]],
+  ['pv-kadai','વેજ. કડાઈ','Veg. Kadai',[null,110,180]],
+  ['pv-hangama','વેજ. હંગામા','Veg. Hangama',[null,110,180]],
+  ['pv-handi','વેજ. હાંડી','Veg. Handi',[null,110,180]],
+  ['pv-kolhapuri','વેજ. કોલ્હાપુરી','Veg. Kolhapuri',[null,110,180]],
+  ['pv-jaipuri','વેજ. જયપુરી','Veg. Jaipuri',[null,110,180]],
+  ['pv-toofani','વેજ. તુફાની','Veg. Toofani',[null,110,180]],
+  ['pv-makhanwala','વેજ. મખ્ખનવાલા','Veg. Makhanwala',[null,110,180]],
+  ['pv-mix','પંજાબી મીક્ષ વેજીટેબલ','Punjabi Mix Vegetable',[null,110,180]]]},
+ {id:'desi', gu:'દેશી અને પંજાબી ડિશ', en:'Desi & Punjabi Dishes', v:[''], pic:'sb-cholebhature', k:'chole chhole bhatura kathiyawadi', items:[
+  ['sb-sevtameta','સેવ ટામેટા','Sev Tameta',[100]],
+  ['sb-kajugathiya','કાજુ ગાંઠિયા','Kaju Gathiya',[140]],
+  ['sb-cholebhature','છોલે ભટૂરે','Chole Bhature',[140]],
+  ['sb-cholekulche','છોલે કુલચે','Chole Kulche',[120]],
+  ['sb-cholechana','છોલેચના મસાલા','Chole Chana Masala',[140]],
+  ['sb-lasaniyabataka','લસણિયા બટાકા','Lasaniya Bataka',[120]],
+  ['sb-rotlo','વઘારેલો રોટલો','Vagharelo Rotlo',[150]],
+  ['sb-dalkhichdi','સ્પે. દાલખીચડી','Sp. Dal Khichdi',[150]]]},
  {id:'biryani', gu:'બિરયાની અને રાઈસ', en:'Biryani & Rice', v:[''], pic:'by-veg', k:'basmati punjabi', items:[
   ['by-special','ક્રિષ્ના સ્પે. બિરયાની','Krishna Sp. Biryani',[300],'s'],
   ['by-hyderabadi','હૈદરાબાદી બિરયાની','Hyderabadi Biryani',[250]],

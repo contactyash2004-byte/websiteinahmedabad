@@ -39,7 +39,7 @@ function ctrl(it,v){
 }
 function card(it){
   var tag=it.f==='s'?'<span class="tag">'+t('special')+'</span>':'';
-  var note=it.f==='j'?t('n_j'):it.f==='d'?t('n_d'):'';if(note)note='<p class="note">'+note+'</p>';
+  var note=it.f==='j'?t('n_j'):it.f==='d'?t('n_d'):T['in_'+it.id]?t('in_'+it.id):'';if(note)note='<p class="note">'+note+'</p>';
   return '<article class="card" data-id="'+it.id+'"><div class="ph"><img src="img/menu/'+it.id+'.webp" alt="'+esc(nm(it))+'" width="560" height="560" loading="lazy" decoding="async">'+tag+'</div><div class="bd"><h4>'+nm(it)+'</h4>'+(sub(it)?'<p class="en">'+esc(sub(it))+'</p>':'')+note+'<div class="vs">'+
     it.p.map(function(p,v){return p==null?'':'<div class="v"><span class="pr">'+(vlabel(it,v)?'<small>'+vlabel(it,v)+'</small>':'')+'<b>'+rs(p)+'</b>'+(chaasOk(it,v)?'<em>'+t('chaastag')+'</em>':'')+'</span><span class="ct" data-k="'+it.id+'|'+v+'">'+ctrl(it,v)+'</span></div>'}).join('')+'</div></div></article>';
 }
