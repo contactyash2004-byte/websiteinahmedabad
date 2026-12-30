@@ -50,13 +50,19 @@ $('#catform').addEventListener('submit',function(e){
   e.preventDefault();var f=this,er=$('#err'),ks=picks();er.textContent='';
   if(!(+f.guests.value>0)){er.textContent=t('er_guests');f.guests.focus();return}
   if(!f.cname.value.trim()){er.textContent=t('er_name');f.cname.focus();return}
-  var L=['*Best Food Services*','કેટરિંગ પૂછપરછ / Catering enquiry','','નામ / Name: '+f.cname.value.trim()];
+  var bad=function(k,el){er.textContent=t(k);el.focus()},md=TRACK.mobile(f.mobile.value);
+  if(!md)return bad('er_mob',f.mobile);if(f.addr.value.trim().length<5)return bad('er_addr',f.addr);if(f.mail.value.trim()&&!f.mail.checkValidity())return bad('er_mail',f.mail);
+  var id=TRACK.id('B');
+  var L=['*Best Food Services*','કેટરિંગ પૂછપરછ / Catering enquiry #'+id,'','નામ / Name: '+f.cname.value.trim(),'મોબાઈલ / Mobile: '+md,'પ્રસંગનું સરનામું / Event address: '+TRACK.line(f.addr.value)];
+  if(f.mail.value.trim())L.push('Email: '+f.mail.value.trim());
   if(f.occ.value)L.push('પ્રસંગ / Occasion: '+f.occ.value);
   if(f.date.value)L.push('તારીખ / Date: '+f.date.value.split('-').reverse().join('-'));
   L.push('મહેમાન / Guests: '+f.guests.value);
   if(ks.length){L.push('','*પસંદ કરેલી વાનગી / Dishes: '+ks.length+'*');M.forEach(function(c){var a=ks.filter(function(k){return ALL[k].c===c});if(a.length)L.push('*'+c.n[2]+':* '+a.map(function(k){return ALL[k].x[2]}).join(', '))})}
   if(f.cnote.value.trim())L.push('','વિગત / Details: '+f.cnote.value.trim());
   L.push('','ભાવ જણાવશો? / Please share the price.');
+  TRACK.send({type:'Catering enquiry',id:id,name:f.cname.value,mobile:md,address:f.addr.value,email:f.mail.value,how:(f.occ.value.split(' / ')[1]||'')+(f.occ.value?', ':'')+f.guests.value+' guests',when:f.date.value.split('-').reverse().join('-'),
+    items:ks.map(function(k){return ALL[k].x[2]}).join(', '),note:f.cnote.value,source:f.src.value});
   var m=L.join('\n');window.KCATER.lastWa=m;window.open('https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(m),'_blank','noopener');
 });
 window.KCATER={picks:function(){return Object.keys(P)},total:total};

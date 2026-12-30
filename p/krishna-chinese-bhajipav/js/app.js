@@ -131,17 +131,25 @@ $('#order').addEventListener('submit',function(e){
   if(!o.n)return err(t('er_empty'));
   if(!S.mode)return err(t('er_mode'),$('#cart [data-mode]'));
   if(!f.name.value.trim())return err(t('er_name'),f.name);
-  var L=['*નવો ઓર્ડર / New order*',del?'*Porter / Rapido Parcel*\nપાર્સલ હું બુક કરીશ / I will book the parcel':'*ટેકઅવે / Takeaway*',''];
+  var md=TRACK.mobile(f.mobile.value);if(!md)return err(t('er_mob'),f.mobile);
+  if(f.addr.value.trim().length<5)return err(t('er_addr'),f.addr);
+  if(f.mail.value.trim()&&!f.mail.checkValidity())return err(t('er_mail'),f.mail);
+  var id=TRACK.id('K');
+  var L=['*નવો ઓર્ડર / New order* #'+id,del?'*Porter / Rapido Parcel*\nપાર્સલ હું બુક કરીશ / I will book the parcel':'*ટેકઅવે / Takeaway*',''];
   Object.keys(S.cart).forEach(function(k,i){var a=k.split('|'),it=ITEMS[a[0]];L.push((i+1)+'. '+it.en+(it.cat.v[a[1]]?' ('+it.cat.v[a[1]]+')':'')+' x '+S.cart[k]+' = '+rs(it.p[a[1]]*S.cart[k]))});
   if(g.soup||g.chaas)L.push('');if(g.soup)L.push(g.soup+' x ચાઈનીઝ સૂપ ફ્રી ટ્રાયલ / Chinese Soup Free Trial');if(g.chaas)L.push('ફ્રી / FREE: '+g.chaas+' x માખણિયા મસાલા છાશ / Masala Chaas');
-  L.push('','Items: '+rs(o.sub));L.push('*Total: '+rs(o.total)+'*','','નામ / Name: '+f.name.value.trim());
-  if(!del&&f.time.value)L.push('Pickup time: '+f.time.value);
+  L.push('','Items: '+rs(o.sub));L.push('*Total: '+rs(o.total)+'*','','નામ / Name: '+f.name.value.trim(),'મોબાઈલ / Mobile: '+md,'સરનામું / Address: '+TRACK.line(f.addr.value));
+  if(f.mail.value.trim())L.push('Email: '+f.mail.value.trim());
+  if(f.time.value)L.push('સમય / Time: '+f.time.value);
   if(f.note.value.trim())L.push('સૂચના / Note: '+f.note.value.trim());
+  TRACK.send({type:'Order',id:id,name:f.name.value,mobile:md,address:f.addr.value,email:f.mail.value,how:del?'Home delivery (Porter / Rapido)':'Takeaway',when:f.time.value,
+    items:Object.keys(S.cart).map(function(k){var a=k.split('|'),it=ITEMS[a[0]];return it.en+(it.cat.v[a[1]]?' ('+it.cat.v[a[1]]+')':'')+' x '+S.cart[k]}).concat(g.soup?[g.soup+' x Chinese Soup Free Trial']:[],g.chaas?[g.chaas+' x Masala Chaas (free)']:[]).join('\n'),
+    total:o.total,note:f.note.value,source:f.src.value});
   wa(L.join('\n'));
 });
 function wa(m){var u='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(m);window.KRISHNA.lastWa=m;window.open(u,'_blank','noopener')}
-$$('[data-undh]').forEach(function(b){b.onclick=function(){wa('*ઊંધિયું / Undhiyu: '+b.dataset.undh+'*\n+ કેસરિયા જલેબી ફ્રી / FREE Kesariya Jalebi: '+(b.dataset.undh==='1 kg'?2:1)+' packet\n\nભાવ જણાવશો? / Please share the price.')}});
-$$('[data-ask]').forEach(function(b){b.onclick=function(){var q='\n\nભાવ જણાવશો? / Please share the price.';wa({j:'*કેસરિયા જલેબી / Kesariya Jalebi*'+q,l:'*લીલવાની કચોરી / Lilva Kachori*'+q,b:'*બલ્ક ઓર્ડર / Bulk order*\n(ઊંધિયું, જલેબી, કચોરી / Undhiyu, Jalebi, Kachori)\n\nવાનગી / Item: \nજથ્થો / Quantity: \nતારીખ / Date: '}[b.dataset.ask])}});
+$$('[data-undh]').forEach(function(b){b.onclick=function(){TRACK.send({type:'WhatsApp enquiry',items:'Undhiyu '+b.dataset.undh+' + free Kesariya Jalebi'});wa('*ઊંધિયું / Undhiyu: '+b.dataset.undh+'*\n+ કેસરિયા જલેબી ફ્રી / FREE Kesariya Jalebi: '+(b.dataset.undh==='1 kg'?2:1)+' packet\n\nભાવ જણાવશો? / Please share the price.')}});
+$$('[data-ask]').forEach(function(b){b.onclick=function(){TRACK.send({type:'WhatsApp enquiry',items:{j:'Kesariya Jalebi',l:'Lilva Kachori',b:'Bulk order: Undhiyu, Jalebi, Kachori'}[b.dataset.ask]});var q='\n\nભાવ જણાવશો? / Please share the price.';wa({j:'*કેસરિયા જલેબી / Kesariya Jalebi*'+q,l:'*લીલવાની કચોરી / Lilva Kachori*'+q,b:'*બલ્ક ઓર્ડર / Bulk order*\n(ઊંધિયું, જલેબી, કચોરી / Undhiyu, Jalebi, Kachori)\n\nવાનગી / Item: \nજથ્થો / Quantity: \nતારીખ / Date: '}[b.dataset.ask])}});
 
 /* ---------- cart sheet (phone / tablet) ---------- */
 var cart=$('#cart'),wide=matchMedia('(min-width:1140px)'),last;
@@ -150,7 +158,7 @@ function close(){if(!document.body.classList.contains('sheet'))return;document.b
 $$('[data-cart]').forEach(function(b){b.onclick=open});$('#close').onclick=close;$('#shade').onclick=close;$('#emenu').onclick=close;$('#more').onclick=close;
 document.addEventListener('keydown',function(e){
   if(!document.body.classList.contains('sheet'))return;if(e.key==='Escape')return close();
-  if(e.key==='Tab'){var f=$$('button,input,textarea,a[href]',cart).filter(function(x){return x.offsetParent});if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
+  if(e.key==='Tab'){var f=$$('button,input,select,textarea,a[href]',cart).filter(function(x){return x.offsetParent});if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
 });
 wide.addEventListener('change',close);
 

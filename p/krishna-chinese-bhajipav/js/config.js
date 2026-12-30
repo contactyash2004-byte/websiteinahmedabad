@@ -1,5 +1,9 @@
 /* ===== KRISHNA — બધી setting અહીં બદલો / change everything here ===== */
 window.CONFIG = {
+  sheet: {                         // every order and enquiry is recorded through this Google Form in the owner's Google Sheet
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSdT2Jjs1i2wFyJ81sqSJ6A_qwbvkRyhYiNt9CIqeBnjkmQKIg/formResponse',
+    f: {type:1353842868,id:1841489354,name:1646803490,mobile:602364909,address:1656562359,email:1914415629,how:1565715787,when:1847995910,items:866446209,total:1237019025,note:1793350345,source:394248016,page:1947049020,lang:2119761516}
+  },
   name: 'Krishna Chinese Bhajipav & Punjabi',
   phone: '+919408999961',          // from client's logo + their Google listing
   phoneText: '94089 99961',

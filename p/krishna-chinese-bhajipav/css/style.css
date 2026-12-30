@@ -401,3 +401,9 @@ footer::before{opacity:.1}
 .cpage .brand b{white-space:nowrap}@media(max-width:480px){.cpage .brand b{font-size:19px}}
 /* the Hindi button uses the phone's own font, so the big Hindi font loads only in Hindi */
 html:not([lang=hi]) [data-lang=hi]{font-family:"Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",sans-serif}
+
+/* Since 2008 */
+.s08{display:block;margin:0 0 10px;font-size:clamp(20px,2.3vw,34px);font-weight:800;line-height:1.1;letter-spacing:.01em;color:var(--k)}.yr b{white-space:nowrap}
+.req>span::after{content:" *";color:var(--r)}.fields select{width:100%;font-weight:400;display:block;margin-top:3px}
+/* small phones: keep the round sticker off the delivery button */
+@media(max-width:389px){.stk.k2{margin-bottom:34px;margin-top:-34px}}

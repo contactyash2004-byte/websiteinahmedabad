@@ -7,7 +7,7 @@ var ln=function(d){return '<svg class="ln" viewBox="0 0 24 24" aria-hidden="true
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),h12=function(h){return (h%12||12)+' '+(h<12?'AM':'PM')};
 var so=function(c,u,i,n,s){return '<a class="so '+c+'" href="'+u+'" target="_blank" rel="noopener"><i>'+i+'</i><span><b>'+n+'</b>'+(s||'')+'</span></a>'};
 document.getElementById('contact').innerHTML=
-'<div class="fco"><div class="fcin"><h2><span data-t="ft_co"></span></h2><p><span data-t="ft_cs"></span></p></div></div>'+
+'<div class="fco"><div class="fcin"><b class="s08">Since 2008</b><h2><span data-t="ft_co"></span></h2><p><span data-t="ft_cs"></span></p></div></div>'+
 '<div class="fin">'+
  '<div class="fbr"><img src="img/ui/logo-full.webp" alt="Krishna Chinese Bhajipav &amp; Punjabi" width="540" height="590" loading="lazy"><div><h3>Krishna Chinese Bhajipav &amp; Punjabi</h3>'+
   '<div class="fbt"><a class="btn yel" data-tel href="tel:'+C.phone+'">'+ln('<path d="M6.600 3h3l1.600 4.300-2 1.600a13 13 0 0 0 5.900 5.900l1.600-2L21 14.400v3A3.600 3.600 0 0 1 17.400 21 14.400 14.400 0 0 1 3 6.600 3.600 3.600 0 0 1 6.600 3Z"/>')+C.phoneText+'</a><a class="btn wa" href="https://wa.me/'+C.whatsapp+'" target="_blank" rel="noopener">'+ic('whatsapp')+'<span data-t="ft_wa"></span></a></div></div></div>'+
