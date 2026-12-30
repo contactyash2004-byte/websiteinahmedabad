@@ -149,3 +149,7 @@ window.MENU = [
   ['rt-kulcha','પ્લેન કુલચા','Plain Kulcha',[35]],
   ['rt-bkulcha','બટર કુલચા','Butter Kulcha',[50]]]}
 ];
+/* Add-ons shown inside the order cart, for every order (told by client side, 30 Dec 2026) */
+window.ADDON = {id:'addon', gu:'એડ-ઓન', en:'Add-on', v:[''], k:'', items:[
+  ['ad-chaas','એક્સ્ટ્રા છાશ','Extra Chaas',[10],'','img/ui/chaas-sm.webp?v=2'],
+  ['ad-manchurian','કોરા મન્ચુરિયન','Kora Manchurian',[50],'','img/menu/mn-dry.webp']]};
