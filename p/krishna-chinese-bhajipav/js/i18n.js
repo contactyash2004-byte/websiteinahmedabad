@@ -57,7 +57,7 @@ window.I18N = {
  open:['<b>ખુલ્લું છે</b> · રાત્રે {h} સુધી','<b>खुला है</b> · रात {h} तक','<b>Open now</b> · until {h}'],
  shut:['<b>અત્યારે બંધ</b> · સવારે {h} ખુલશે','<b>अभी बंद है</b> · सुबह {h} खुलेगा','<b>Closed now</b> · opens at {h}'],
 
- yr:['<b>Since 2008</b> 19 વર્ષથી વસ્ત્રાલમાં','<b>Since 2008</b> 19 साल से वस्त्राल में','<b>Since 2008</b> 19 years in Vastral'],
+ yr:['<b>Since 2008</b> <i>19</i> વર્ષથી વસ્ત્રાલમાં','<b>Since 2008</b> <i>19</i> साल से वस्त्राल में','<b>Since 2008</b> <i>19</i> years in Vastral'],
  h1:['સ્વાદના <em>શોખીનોનું</em> સરનામું','स्वाद के <em>शौकीनों</em> का पता','The Address for <em>Food Lovers</em>'],
  lead:['તવા પર બનતું ગરમાગરમ ભાજીપાઉં અને કડાઈમાં તૈયાર થયેલા નૂડલ્સ.<span>મેનુ જુઓ, આઈટમ ઉમેરો અને WhatsApp પર ઓર્ડર કરો.</span>','तवे पर बनती गरमागरम भाजीपाव और कड़ाही में तैयार हुए नूडल्स।<span>मेनू देखें, आइटम जोड़ें और WhatsApp पर ऑर्डर करें।</span>','Hot bhajipav made on the tava and noodles cooked in the wok.<span>See the menu, add items and order on WhatsApp.</span>'],
  how_get:['ઓર્ડર કેવી રીતે લેશો?','ऑर्डर कैसे लेंगे?','How would you like your order?'],
@@ -90,7 +90,7 @@ st_soup:['ચાઈનીઝ સૂપ<br><b>ફ્રી</b> ટ્રાયલ
  n_j:['જૈન ઓર્ડર પહેલાં ફોન કરીને પૂછી લો','जैन ऑर्डर से पहले फ़ोन करके पूछ लें','Please call to confirm before a Jain order'], n_d:['ડ્રાય કે ગ્રેવી? સૂચનામાં લખો','ड्राई या ग्रेवी? सूचना में लिखें','Dry or gravy? Tell us in the note'],
  'in_th-fix':['2 સબજી + 4 તવા રોટી + દાલફ્રાય + જીરા રાઈસ + સલાડ + છાશ', '2 सब्ज़ी + 4 तवा रोटी + दाल फ्राई + जीरा राइस + सलाद + छाछ', '2 sabji + 4 tawa roti + dal fry + jeera rice + salad + chaas'], 'in_th-jumbo':['2 સબજી (આશરે 250 ગ્રામ) + 6 તવા રોટી + દાલફ્રાય + જીરા રાઈસ + સલાડ + 2 છાશ', '2 सब्ज़ी (लगभग 250 ग्राम) + 6 तवा रोटी + दाल फ्राई + जीरा राइस + सलाद + 2 छाछ', '2 sabji (approx. 250 g) + 6 tawa roti + dal fry + jeera rice + salad + 2 chaas'], 'in_of-combo':['હાફ નૂડલ્સ + હાફ ફ્રાઈડ રાઈસ + હાફ મન્ચુરિયન', 'हाफ नूडल्स + हाफ फ्राइड राइस + हाफ मंचूरियन', 'Half noodles + half fried rice + half Manchurian'], 'in_of-paneer':['2 ગ્રેવી, 250 ગ્રામના 2 અલગ અલગ ડબ્બા', '2 ग्रेवी, 250 ग्राम के 2 अलग-अलग डिब्बे', '2 gravies in 2 separate 250 g boxes'], 'in_pv-special':['2 ગ્રેવી, 250 ગ્રામના 2 અલગ અલગ ડબ્બા', '2 ग्रेवी, 250 ग्राम के 2 अलग-अलग डिब्बे', '2 gravies in 2 separate 250 g boxes'],
  '1 kg':['1 કિલો','1 किलो','1 kg'], '2 × 250 g':['250 ગ્રામ × 2','250 ग्राम × 2','2 × 250 g'],
- adds:['સાથે આ પણ ઉમેરો','साथ में ये भी जोड़ें','Add these too'], addsn:['કઈ વાનગીમાં જોઈએ છે તે નીચે સૂચનામાં લખો','किस डिश में चाहिए, नीचे सूचना में लिखें','Tell us in the note below which dish it is for'],
+ adds:['સાથે આ પણ ઉમેરો','साथ में ये भी जोड़ें','Add these too'], exh:['આ વાનગીમાં ઉમેરો','इस डिश में जोड़ें','Add to this dish'],
  Oil:['તેલમાં','तेल में','Oil'], Butter:['બટરમાં','बटर में','Butter'], Single:['સિંગલ','सिंगल','Single'], Half:['હાફ','हाफ','Half'], Full:['ફુલ','फुल','Full'],
  add:['ઉમેરો','जोड़ें','Add'], rem:['ઓછું કરો','कम करें','Remove one'],
 
@@ -98,9 +98,9 @@ st_soup:['ચાઈનીઝ સૂપ<br><b>ફ્રી</b> ટ્રાયલ
  more:['+ બીજી વાનગી ઉમેરો','+ और डिश जोड़ें','+ Add more dishes'], how:['કેવી રીતે લેશો?','कैसे लेंगे?','How will you get it?'], from:['અહીંથી લઈ જાઓ:','यहां से ले जाएं:','Pick up from:'], map:['નકશો જુઓ','नक्शा देखें','See map'],
  
  
- mob:['મોબાઈલ નંબર','मोबाइल नंबर','Mobile number'], mob_p:['10 આંકડાનો નંબર','10 अंकों का नंबर','10 digit number'], addr:['સરનામું','पता','Address'], addr_c:['પ્રસંગનું સરનામું','फंक्शन का पता','Event address'], addr_p:['ઘર નંબર, સોસાયટી, વિસ્તાર','घर नंबर, सोसाइटी, इलाका','House no., society, area'], mail:['ઈમેલ (મરજિયાત)','ईमेल (वैकल्पिक)','Email (optional)'], mail_p:['name@gmail.com','name@gmail.com','name@gmail.com'],
- when2:['કેટલા વાગે જોઈએ? (મરજિયાત)','कितने बजे चाहिए? (वैकल्पिक)','What time do you need it? (optional)'],
- src:['અમારા વિશે ક્યાંથી જાણ્યું? (મરજિયાત)','हमारे बारे में कहां से पता चला? (वैकल्पिक)','How did you hear about us? (optional)'], src0:['પસંદ કરો','चुनें','Choose'], src1:['Google','Google','Google'], src2:['Instagram કે Facebook','Instagram या Facebook','Instagram or Facebook'], src3:['મિત્ર કે પરિવાર','दोस्त या परिवार','Friend or family'], src4:['Zomato, Swiggy કે Ownly','Zomato, Swiggy या Ownly','Zomato, Swiggy or Ownly'], src5:['દુકાન કે પોસ્ટર જોઈને','दुकान या पोस्टर देखकर','Saw the shop or a poster'],
+ mob:['મોબાઈલ નંબર','मोबाइल नंबर','Mobile number'], mob_p:['10 આંકડાનો નંબર','10 अंकों का नंबर','10 digit number'], addr:['સરનામું','पता','Address'], addr_c:['પ્રસંગનું સરનામું','फंक्शन का पता','Event address'], addr_p:['ઘર નંબર, સોસાયટી, વિસ્તાર','घर नंबर, सोसाइटी, इलाका','House no., society, area'], mail:['ઈમેલ (ઓપ્શનલ)','ईमेल (ऑप्शनल)','Email (optional)'], mail_p:['name@gmail.com','name@gmail.com','name@gmail.com'],
+ when2:['કેટલા વાગે જોઈએ? (ઓપ્શનલ)','कितने बजे चाहिए? (ऑप्शनल)','What time do you need it? (optional)'],
+ src:['અમારા વિશે ક્યાંથી જાણ્યું? (ઓપ્શનલ)','हमारे बारे में कहां से पता चला? (ऑप्शनल)','How did you hear about us? (optional)'], src0:['પસંદ કરો','चुनें','Choose'], src1:['Google','Google','Google'], src2:['Instagram કે Facebook','Instagram या Facebook','Instagram or Facebook'], src3:['મિત્ર કે પરિવાર','दोस्त या परिवार','Friend or family'], src4:['Zomato, Swiggy કે Ownly','Zomato, Swiggy या Ownly','Zomato, Swiggy or Ownly'], src5:['દુકાન કે પોસ્ટર જોઈને','दुकान या पोस्टर देखकर','Saw the shop or a poster'],
  keep:['તમારી વિગત આ ઓર્ડર કે પૂછપરછ માટે અમારી પાસે નોંધાશે.','आपकी जानकारी इस ऑर्डर या पूछताछ के लिए हमारे पास दर्ज होगी।','We keep a record of these details for your order or enquiry.'],
  er_mob:['10 આંકડાનો સાચો મોબાઈલ નંબર લખો.','10 अंकों का सही मोबाइल नंबर लिखें।','Enter a valid 10 digit mobile number.'], er_addr:['તમારું સરનામું લખો.','अपना पता लिखें।','Enter your address.'], er_mail:['ઈમેલ બરાબર લખો અથવા ખાલી રાખો.','ईमेल सही लिखें या खाली छोड़ें।','Check the email address or leave it empty.'],
  name:['નામ','नाम','Name'], when:['કેટલા વાગે લેવા આવશો?','कितने बजे लेने आएंगे?','What time will you come?'], note:['સૂચના','सूचना','Note'], note_p:['ઓછું તીખું, વધારે ડુંગળી…','कम तीखा, ज़्यादा प्याज़…','Less spicy, extra onion…'],
