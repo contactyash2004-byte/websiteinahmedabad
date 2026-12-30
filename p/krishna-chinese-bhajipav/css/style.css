@@ -409,3 +409,7 @@ html:not([lang=hi]) [data-lang=hi]{font-family:"Noto Sans Devanagari","Nirmala U
 .req>span::after{content:" *";color:var(--r)}.fields select{width:100%;font-weight:400;display:block;margin-top:3px}
 /* small phones: keep the round sticker off the delivery button */
 @media(max-width:389px){.stk.k2{margin-bottom:34px;margin-top:-34px}}
+
+/* શ્રી ૧। : small, red, at the top centre of the yellow hero */
+.shree{position:absolute;z-index:3;top:11px;left:50%;transform:translateX(-50%);margin:0;font-size:21px;font-weight:800;line-height:1.2;white-space:nowrap;color:var(--r)}.hero{padding-top:44px}@media(min-width:600px){.shree{top:14px;font-size:25px}.hero{padding-top:56px}}@media(min-width:900px){.shree{top:16px;font-size:28px}}
+@media(max-width:374px){.modes{margin-top:322px}}.trio{translate:0 34px}.trio .d1,.trio .d2{display:none}
