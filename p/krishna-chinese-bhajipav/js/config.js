@@ -28,7 +28,8 @@ window.CONFIG = {
   },
 
   menuCount: '100+',               // told by client side (30 Dec 2026); js/menu lists 123 by name
-  videoId: '1niP5ZPdz-njkAy74z0-Vp3JpuhFEdCRx',   // company profile video on Google Drive (link sharing on)
+  videoId: '1niP5ZPdz-njkAy74z0-Vp3JpuhFEdCRx',   // same video on Google Drive, used only by the 'open it here' link
+  videoSrc: 'https://krishnachinesebhajipavpunjabi.com/video/journey-1.mp4',   // the player's own file: new video = new file name (journey-2.mp4), then upload it
 
   cateringCount: '500+'            // told by client side (30 Dec 2026); js/catermenu.js lists 384 by name
 };

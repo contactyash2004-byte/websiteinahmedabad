@@ -200,10 +200,10 @@ $$('[data-map]').forEach(function(a){a.href=C.mapUrl});$$('[data-ig]').forEach(f
 if(matchMedia('(min-width:900px)').matches)$$('.faq details').forEach(function(d){d.open=true});   // computer: answers open, so both columns are full
 (function(){var d=document.getElementById('vdlg'),b=d.querySelector('.vbox'),u='https://drive.google.com/file/d/'+C.videoId;
 document.getElementById('vout').href=u+'/view';
-document.getElementById('vopen').addEventListener('click',function(){b.innerHTML='<iframe src="'+u+'/preview" title="Krishna" allow="autoplay; fullscreen" allowfullscreen></iframe>';d.showModal()});
+document.getElementById('vopen').addEventListener('click',function(){b.innerHTML='<video controls playsinline preload="none" poster="video/journey.jpg" src="'+C.videoSrc+'"></video>';d.showModal();var p=b.firstChild.play();if(p)p.catch(function(){})});
 document.getElementById('vclose').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
-d.addEventListener('close',function(){b.innerHTML=''})})();
+d.addEventListener('close',function(){var v=b.firstChild;if(v){v.pause();v.removeAttribute('src');v.load()}b.innerHTML=''})})();
 var h12=function(h){return (h%12||12)+' '+(h<12?'AM':'PM')};
 $$('[data-hours]').forEach(function(a){a.textContent=h12(C.openHour)+' – '+h12(C.closeHour)});
 var hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date())%24,isOpen=hr>=C.openHour&&hr<C.closeHour;
